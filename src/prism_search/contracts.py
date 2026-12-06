@@ -165,6 +165,13 @@ class DocumentSignals(BaseModel):
     is_hub: bool = False
     hub_outbound_count: int = 0
 
+    def response_brief(self, links_per_class: int = 3) -> DocumentSignals:
+        """Signals for a tool response; the full link lists stay in the retained evidence."""
+        brief = {k: v[:links_per_class] for k, v in self.outbound_links.model_dump().items()}
+        return self.model_copy(
+            update={"outbound_links": OutboundLinkClasses(**brief), "link_anchors": {}}
+        )
+
 
 class PassageChunk(BaseModel):
     chunk_idx: int

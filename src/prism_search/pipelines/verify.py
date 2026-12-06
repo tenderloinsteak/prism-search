@@ -1443,6 +1443,10 @@ async def verify_urls(
     )
     ev_id = store.save_evidence(tool_name="verify_urls", payload=payload)
     envelope.evidence_id = ev_id
+    # The retained evidence keeps every link; the response keeps the first few per class.
+    envelope.results = [
+        row.model_copy(update={"signals": row.signals.response_brief()}) for row in envelope.results
+    ]
     envelope.next_hops["inspect_command"] = (
         f"prism-search inspect {ev_id} --view document --url <URL>"
     )

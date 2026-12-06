@@ -2,6 +2,12 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/). Versions before 1.0 can change the tool and CLI contracts between minor releases.
 
+## [Unreleased]
+
+### Changed
+
+- Tool responses keep at most three outbound links per class and no per-link anchor map. The retained evidence (`inspect_evidence`) still holds every link. On the verify cost benchmark's API-backed tasks the `verify_urls` response fell from 218,498 to 58,756 tokens with the same fact recall ([benchmarks/VERIFY_COST.md](benchmarks/VERIFY_COST.md)).
+
 ## [0.2.0] — Unreleased
 
 First public release candidate.

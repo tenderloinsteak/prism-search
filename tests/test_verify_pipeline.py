@@ -1447,3 +1447,38 @@ async def test_structured_event_dates_survive_cache_reuse(monkeypatch):
         assert first.temporal.start_date == start
         assert first.temporal.end_date == end
         assert second.temporal == first.temporal
+
+
+async def test_verify_response_keeps_few_links_and_evidence_keeps_all(monkeypatch):
+    _patch_offline_fetch(monkeypatch)
+    url = "https://docs.example.org/guide"
+    links = "".join(
+        f'<p><a href="https://news{i}.example.net/story-{i}">Story number {i} about the guide</a></p>'
+        for i in range(40)
+    )
+    body = "<p>The guide covers release 2.4 and its configuration options.</p>" + links
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, text=_page("Release 2.4 guide", body))
+
+    with PrismStore(ephemeral=True) as store:
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            result = await verify.verify_urls(
+                [url],
+                store=store,
+                embedder=PrismEmbedder(force_lexical=True),
+                goal="release 2.4 configuration guide",
+                expand_hubs=False,
+                enrich_facts=False,
+                client=client,
+            )
+        retained = store.get_evidence(result.evidence_id)
+
+    signals = result.results[0].signals
+    assert signals.link_anchors == {}
+    assert all(len(v) <= 3 for v in signals.outbound_links.model_dump().values())
+    assert signals.outbound_links.external_editorial
+    assert signals.hub_outbound_count >= 40
+    kept = retained["payload"]["results"][0]["signals"]
+    assert len(kept["outbound_links"]["external_editorial"]) > 3
+    assert kept["link_anchors"]

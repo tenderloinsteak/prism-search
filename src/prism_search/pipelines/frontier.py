@@ -1226,13 +1226,8 @@ def _summary(out: ToolEnvelope) -> ToolEnvelope:
     rows = []
     for p in out.results:
         excerpt = p.excerpt[:_SUMMARY_EXCERPT_CHARS]
-        links = p.signals.outbound_links
-        brief_links = {k: v[:3] for k, v in links.model_dump().items()}
-        signals = p.signals.model_copy(
-            update={
-                "outbound_links": type(links)(**brief_links),
-                "quantitative_snippets": p.signals.quantitative_snippets[:3],
-            }
+        signals = p.signals.response_brief().model_copy(
+            update={"quantitative_snippets": p.signals.quantitative_snippets[:3]}
         )
         rows.append(
             p.model_copy(

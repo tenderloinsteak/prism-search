@@ -488,8 +488,6 @@ async def find_similar(
         row.excerpt = row.excerpt[offset : offset + 260]
         start = row.char_span[0] + offset
         row.char_span = (start, start + len(row.excerpt))
-        for name in type(row.signals.outbound_links).model_fields:
-            links = getattr(row.signals.outbound_links, name)
-            del links[3:]
+        row.signals = row.signals.response_brief()
     store.prune_if_needed()
     return envelope

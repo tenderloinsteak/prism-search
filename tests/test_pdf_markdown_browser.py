@@ -96,6 +96,30 @@ def test_parse_pdf_to_document_extracts_title_text_markdown_and_date() -> None:
     assert len(doc.chunks) >= 1
 
 
+def test_pdf_text_over_the_budget_is_marked_truncated(monkeypatch) -> None:
+    from prism_search import fetcher
+
+    lines = [f"Measurement {i:03d} recorded at the coastal station." for i in range(30)]
+    pdf_bytes = _make_pdf_bytes(lines, title="Station log")
+    whole = fetcher.extract_pdf_raw(pdf_bytes)
+    assert whole["truncated"] is False
+
+    monkeypatch.setattr(fetcher, "_MAX_ANALYSIS_CHARS", 2000 + 600)
+    extracted = fetcher.extract_pdf_raw(pdf_bytes)
+    assert extracted["truncated"] is True
+    doc = fetcher._build_pdf_document(
+        extracted,
+        url="https://example.org/log.pdf",
+        final_url="https://example.org/log.pdf",
+        raw_size=len(pdf_bytes),
+        region=load_region_pack("global"),
+        today=dt.date(2026, 12, 6),
+    )
+    assert doc.signals.text_truncated is True
+    assert "Measurement 000" in doc.content_text
+    assert "Measurement 029" not in doc.content_text
+
+
 def test_parse_pdf_extracts_explicit_body_publication_date_without_using_creation_date() -> None:
     pdf_bytes = _make_pdf_bytes(
         [

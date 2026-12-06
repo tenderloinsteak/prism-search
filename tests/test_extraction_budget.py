@@ -7,7 +7,6 @@ import httpx
 import pytest
 
 from prism_search import fetcher
-from prism_search.contracts import ErrorCode, PrismError
 from prism_search.regions import load_region_pack
 
 
@@ -51,10 +50,27 @@ def test_large_markup_keeps_nested_article_text_and_links_once(monkeypatch):
     assert doc.signals.outbound_links.external_editorial == ["https://reports.example.net/"]
 
 
-def test_unanalyzable_body_has_structured_reason():
-    with pytest.raises(PrismError, match="extracted text analysis budget") as exc:
-        parse("<article>" + "Observation. " * 11000 + "</article>")
-    assert exc.value.code == ErrorCode.UPSTREAM_BROKEN
+def test_long_body_keeps_its_start_and_is_marked_truncated():
+    lines = "".join(
+        f"<p>Observation {i:05d} recorded at the field station.</p>" for i in range(4000)
+    )
+    doc = parse(
+        "<html><head><title>Field log</title></head><body><main>" + lines + "</main></body></html>"
+    )
+    assert doc.signals.text_truncated is True
+    assert len(doc.content_text) <= fetcher._MAX_ANALYSIS_CHARS
+    assert "Observation 00000 recorded" in doc.content_text
+    assert "Observation 03999" not in doc.content_text
+    assert doc.content_text.endswith("field station.")
+    assert len(doc.content_markdown) <= fetcher._MAX_ANALYSIS_CHARS
+    brief = doc.signals.response_brief().model_dump(exclude_none=True)
+    assert brief["text_truncated"] is True
+
+
+def test_short_body_omits_the_truncation_flag():
+    doc = parse("<article><p>A short field report with one finding.</p></article>")
+    assert doc.signals.text_truncated is None
+    assert "text_truncated" not in doc.signals.model_dump(exclude_none=True)
 
 
 async def test_cancelling_live_fetch_joins_started_parse(monkeypatch):

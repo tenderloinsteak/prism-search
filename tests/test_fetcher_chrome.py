@@ -210,7 +210,7 @@ def test_read_page_truncates_excess_links_without_failing(monkeypatch) -> None:
     links = "".join(f'<a href="https://ref.example/{i}">Link {i}</a>' for i in range(25))
     body = "Release notes details for Python compatibility. " * 6
     html = f"<html><head><title>Notes</title></head><body><main><article>{links}<p>{body}</p></article></main></body></html>"
-    title, text, _, link_markup, _, _, _ = fetcher._read_page(html, "https://docs.example/notes")
+    title, text, _, link_markup, *_ = fetcher._read_page(html, "https://docs.example/notes")
     assert title == "Notes"
     assert "Release notes details" in text
     assert link_markup.count("<a ") == 10

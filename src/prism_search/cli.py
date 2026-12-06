@@ -555,6 +555,8 @@ def _format_verify_table(result: dict) -> str:
             source_cell = f"[{title}]({url})"
             if item.get("provider") == "verify_api":
                 source_cell += " (API only)"
+            elif (item.get("signals") or {}).get("text_truncated"):
+                source_cell += " (start of page only)"
             if parent := item.get("discovered_from"):
                 source_cell += f" (from {parent})"
             status_cell = _escape_cell(_date_tag(item.get("temporal") or {}, windows=windows), 60)
@@ -635,6 +637,8 @@ def _format_verify_markdown(result: dict, store) -> str:
         title = _one_line(item.get("title") or url, 140)
         status = _date_tag(item.get("temporal") or {}, windows=windows)
         meta_bits = [f"Source: {url}", f"Status: {status}"]
+        if (item.get("signals") or {}).get("text_truncated"):
+            meta_bits.append("Text: start of page only")
         if facts := _facts_tag(item.get("source_facts") or {}):
             meta_bits.append(f"Facts: {facts}")
         if schema := _schema_facts_tag((item.get("signals") or {}).get("structured_facts") or {}):

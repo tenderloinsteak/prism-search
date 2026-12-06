@@ -769,9 +769,14 @@ def _extract_markdown(tree, body_html: str, url: str, title: str, *, large: bool
     elif title and not md:
         md = f"# {title}"
     if len(md) > _MAX_ANALYSIS_CHARS:
-        cut = md.rfind("\n", 0, _MAX_ANALYSIS_CHARS)
-        md = md[: cut if cut > _MAX_ANALYSIS_CHARS // 2 else _MAX_ANALYSIS_CHARS].rstrip()
+        md = _cut_at_line(md, _MAX_ANALYSIS_CHARS)
     return md
+
+
+def _cut_at_line(text: str, limit: int) -> str:
+    """Keep the start of ``text`` up to ``limit`` characters, ending at a line break if one is near."""
+    cut = text.rfind("\n", 0, limit)
+    return text[: cut if cut > limit // 2 else limit].rstrip()
 
 
 # Inline styles that hide text from a human reader while leaving it in the DOM: tiny or zero
@@ -902,19 +907,25 @@ def _read_page(
             text = "\n".join(
                 part.strip() for scope in scopes for part in scope.itertext() if part.strip()
             )
-    if len(text) > _MAX_ANALYSIS_CHARS:
-        raise PrismError(
-            ErrorCode.UPSTREAM_BROKEN,
-            "Document exceeds extracted text analysis budget",
-            final_url=scrub_url_credentials(url),
-        )
+    truncated = len(text) > _MAX_ANALYSIS_CHARS
+    if truncated:
+        text = _cut_at_line(text, _MAX_ANALYSIS_CHARS)
     markdown = _extract_markdown(tree, body_html, url, title, large=large) if text else ""
-    return title, text, published_at, link_markup, event_ranges, structured_facts, markdown
+    return (
+        title,
+        text,
+        published_at,
+        link_markup,
+        event_ranges,
+        structured_facts,
+        markdown,
+        truncated,
+    )
 
 
 def extract_title_and_text(html: str, url: str) -> tuple[str, str, str | None]:
     """Extract clean article title, main body text, and explicit publication date."""
-    title, text, published_at, _, _, _, _ = _read_page(html, url)
+    title, text, published_at, *_ = _read_page(html, url)
     return title, text, published_at
 
 
@@ -1036,14 +1047,18 @@ def extract_pdf_raw(data: bytes, *, clean_final: str = "") -> dict[str, Any]:
             budget = _MAX_ANALYSIS_CHARS - 2000
             content_bytes = 0
             started = time.monotonic()
+            truncated = total_pages > _MAX_PDF_PAGES
             for page in reader.pages[:_MAX_PDF_PAGES]:
                 if time.monotonic() - started > _MAX_PDF_PARSE_SECONDS:
+                    truncated = True
                     break
                 page_bytes = _pdf_page_work_bytes(page)
                 if page_bytes > _MAX_PDF_PAGE_CONTENT_BYTES:
+                    truncated = True
                     continue
                 content_bytes += page_bytes
                 if content_bytes > _MAX_PDF_TOTAL_CONTENT_BYTES:
+                    truncated = True
                     break
                 raw_page = re.sub(r"[\x00-\x08\x0b-\x1f\x7f]", "", page.extract_text() or "")
                 cleaned = re.sub(r"[ \t]+\n", "\n", raw_page)
@@ -1054,6 +1069,7 @@ def extract_pdf_raw(data: bytes, *, clean_final: str = "") -> dict[str, Any]:
                     remaining = max(0, budget - acc_chars)
                     if remaining >= 120:
                         pages_text.append(cleaned[:remaining].rstrip())
+                    truncated = True
                     break
                 pages_text.append(cleaned)
                 acc_chars += len(cleaned)
@@ -1072,6 +1088,7 @@ def extract_pdf_raw(data: bytes, *, clean_final: str = "") -> dict[str, Any]:
     return {
         "pages_text": pages_text,
         "total_pages": int(total_pages),
+        "truncated": truncated,
         "meta_title": str(raw_title).strip() if raw_title is not None else "",
         "creation_date": str(raw_created) if isinstance(raw_created, str) else None,
         "mod_date": str(raw_mod) if isinstance(raw_mod, str) else None,
@@ -1141,6 +1158,8 @@ def _build_pdf_document(
         region=region,
         structured_facts=pdf_facts,
     )
+    if extracted.get("truncated"):
+        signals.text_truncated = True
     chunks = chunk_text(text)
     host = (urlsplit(clean_final).hostname or "").lower()
     sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
@@ -1284,9 +1303,16 @@ def parse_html_to_document(
 ) -> FetchedDocument:
     """Pure offline-testable HTML -> FetchedDocument processor (wall/SPA/temporal/signals/chunks)."""
     try:
-        title, text, meta_pub, link_markup, event_ranges, structured_facts, markdown = _read_page(
-            html, final_url
-        )
+        (
+            title,
+            text,
+            meta_pub,
+            link_markup,
+            event_ranges,
+            structured_facts,
+            markdown,
+            truncated,
+        ) = _read_page(html, final_url)
     except (etree.LxmlError, ValueError, TypeError, RecursionError) as exc:
         raise PrismError(ErrorCode.UPSTREAM_BROKEN, "Could not parse the fetched document") from exc
     wall_err = classify_wall_or_spa(html, text, title)
@@ -1324,6 +1350,8 @@ def parse_html_to_document(
         structured_facts=structured_facts,
     )
     signals.structured_date_ranges = event_ranges
+    if truncated:
+        signals.text_truncated = True
     chunks = chunk_text(text)
     clean_url = scrub_url_credentials(url)
     clean_final = scrub_url_credentials(final_url)

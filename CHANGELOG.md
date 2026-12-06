@@ -8,6 +8,10 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 - A page whose main content held a `<blockquote>` failed with `UPSTREAM_BROKEN` ("Could not parse the fetched document") whenever the structural Markdown converter ran, for example on pages with code blocks. The converter called itself on the same element without end. It now converts the quote's children, and the page keeps its text and Markdown. On the verify cost benchmark this affected 8 of 30 GitHub repository pages and the ruff PyPI page.
 
+### Changed
+
+- A page whose extracted text is longer than 128 Ki characters is no longer rejected with `UPSTREAM_BROKEN` ("Document exceeds extracted text analysis budget"). Prism keeps the start of the text, cut at a line break, and sets `signals.text_truncated: true` on the result. PDFs that stop early at a page, byte, time or character limit get the same flag. The table and Markdown CLI views mark these results as "start of page only". Dates, closure notices and facts after the cut are not read. Long PyPI project pages (pandas, numpy, SQLAlchemy, black, scipy and matplotlib on the verify cost benchmark) are now read instead of rejected.
+
 ## [0.3.0] — 2026-12-06
 
 ### Fixed

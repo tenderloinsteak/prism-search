@@ -2,28 +2,34 @@
 
 [English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
 
+[![PyPI](https://img.shields.io/pypi/v/prism-search.svg)](https://pypi.org/project/prism-search/) [![CI](https://github.com/tenderloinsteak/prism-search/actions/workflows/ci.yml/badge.svg)](https://github.com/tenderloinsteak/prism-search/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.tenderloinsteak%2Fprism--search-0f766e.svg)](https://registry.modelcontextprotocol.io/v0.1/servers?search=prism-search)
+
+![Prism Search — AI 웹 검색을 위한 근거 수집.](docs/assets/social-preview.png)
+
 **최대 50개 URL을 병렬로 검증해 수 MB HTML을 한 장의 근거 표로 압축하고, 웹 검색이 없는 로컬 에이전트에는 API 키 없이 무료 검색을 붙여 줍니다.**
 
 [uv](https://docs.astral.sh/uv/)와 Python 3.11 이상으로 로컬에서 실행합니다. API 키, 가입, Docker, 모델 다운로드는 필요 없습니다. MIT 라이선스입니다.
 
 ## 바로 써 보기
 
-아래 명령은 GitHub 소스에서 실행합니다. 처음 실행할 때 의존성을 설치합니다.
+아래 명령은 PyPI 패키지를 `uvx`로 바로 실행합니다. 처음 실행할 때 의존성을 설치합니다.
 
 Claude Code·Antigravity·Codex에서 링크를 하나씩 열어 컨텍스트를 태우지 마세요. 확인이 필요한 링크 1~50개를 Prism에 한 번에 넘기면 본문 발췌, 날짜, 도메인 리디렉션, GitHub·PyPI·npm·crates.io 메타데이터를 작은 표 하나로 돌려받습니다(예: 3,759 KB HTML → 4.5 KB 표).
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search verify https://github.com/encode/httpx https://pypi.org/project/httpx/ \
+uvx prism-search verify https://github.com/encode/httpx https://pypi.org/project/httpx/ \
   --goal 'Python httpx latest release and license' --no-expand-hubs --fast --format table
 ```
 
 웹 검색이 없는 로컬 모델이라면 질문을 바로 넣어 보세요. 답변에 쓸 링크와 본문 발췌를 받을 수 있습니다.
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search 'Python httpx latest release and license' --temporality versioned --fast
+uvx prism-search 'Python httpx latest release and license' --temporality versioned --fast
 ```
 
 [에이전트 연결](#에이전트에서-쓰기) · [Python SDK](#python에서-쓰기) · [벤치마크](#측정-결과)
+
+[![Prism Verify 데모. 입력 URL 4개에서 페이지 11개와 4.5 KB 표가 나왔고 codeium.com에서 devin.ai로 이동한 기록이 표시됩니다.](docs/assets/terminal-demo.svg)](#url-일괄-확인-데모)
 
 ## 에이전트에서 쓰기
 
@@ -32,8 +38,8 @@ uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search 'Pyt
 **Claude Code / Codex**
 
 ```sh
-claude mcp add prism-search -- uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search serve --mode verify
-codex mcp add prism-search -- uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search serve --mode verify
+claude mcp add prism-search -- uvx prism-search serve --mode verify
+codex mcp add prism-search -- uvx prism-search serve --mode verify
 ```
 
 **Antigravity**
@@ -43,7 +49,7 @@ IDE에서 MCP Servers → Manage MCP Servers → View raw config를 열고 기�
 ```json
 {
   "mcpServers": {
-    "prism-search": {"command": "uvx", "args": ["--from", "git+https://github.com/tenderloinsteak/prism-search", "prism-search", "serve", "--mode", "verify"]}
+    "prism-search": {"command": "uvx", "args": ["prism-search", "serve", "--mode", "verify"]}
   }
 }
 ```
@@ -53,16 +59,14 @@ IDE에서 MCP Servers → Manage MCP Servers → View raw config를 열고 기�
 Claude Desktop과 Cursor에서도 같은 JSON을 쓸 수 있습니다. 전체 모드가 필요하면 마지막 인자 두 개를 빼세요.
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search serve
+uvx prism-search serve
 ```
 
 Prism을 언제 호출할지 에이전트에 알려 주려면 선택 스킬을 설치하세요. 설치할 클라이언트(`claude-code`, `cursor`, `codex`, `antigravity`, `gemini-cli`, `windsurf`, `hermes`)를 지정하거나, 이 컴퓨터에서 찾은 모든 클라이언트에 설치하려면 `--client detected`를 쓰세요.
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search setup --skill-only --client claude-code
+uvx prism-search setup --skill-only --client claude-code
 ```
-
-[![Prism Verify 데모. 입력 URL 4개에서 페이지 11개와 4.5 KB 표가 나왔고 codeium.com에서 devin.ai로 이동한 기록이 표시됩니다.](docs/assets/terminal-demo.svg)](#url-일괄-확인-데모)
 
 ## URL 일괄 확인 데모
 
@@ -72,7 +76,7 @@ uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search setu
 <summary>데모 실행 명령 보기</summary>
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-verify \
+uvx --from prism-search prism-verify \
   https://codeium.com/pricing \
   https://aisubscriptioncomparison.com/pricing/windsurf/ \
   https://www.verdent.ai/guides/windsurf-vs-cursor-2026 \
@@ -139,9 +143,9 @@ JavaScript 전용 19건은 Google 뉴스 리디렉션 10건, MSN 기사 6건, �
 ## CLI와 저장된 근거
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search doctor
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search "Python 3.14 what's new" --fast
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search "이번 달 서울 무료 전시" --region kr --live --must-be-active
+uvx prism-search doctor
+uvx prism-search "Python 3.14 what's new" --fast
+uvx prism-search "이번 달 서울 무료 전시" --region kr --live --must-be-active
 ```
 
 `--fast`는 검색 시간 예산을 5초로 정합니다. 터미널에서는 텍스트로, 파이프로 넘기면 JSON으로 출력합니다. 모든 검색은 핸들 두 개를 출력합니다. `fr_…`는 같은 검색을 넓힐 때, `ev_…`는 저장된 근거를 오프라인으로 읽을 때 씁니다.
@@ -149,14 +153,14 @@ uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search "이
 아래 예시의 핸들은 검색 결과에 나온 값으로 바꿔서 실행하세요.
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search expand fr_1eb7211b                       # 새 표현·링크·다른 언어로 넓히기
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search inspect ev_1672e01c --view passages      # 남긴 결과 읽기(네트워크 없음)
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search inspect ev_1672e01c --view expired       # 뺀 결과와 이유 보기
+uvx prism-search expand fr_1eb7211b                       # 새 표현·링크·다른 언어로 넓히기
+uvx prism-search inspect ev_1672e01c --view passages      # 남긴 결과 읽기(네트워크 없음)
+uvx prism-search inspect ev_1672e01c --view expired       # 뺀 결과와 이유 보기
 ```
 
 ## Python에서 쓰기
 
-uv 프로젝트에서는 `uv add git+https://github.com/tenderloinsteak/prism-search`로 SDK를 설치합니다.
+uv 프로젝트에서는 `uv add prism-search`로 SDK를 설치합니다.
 
 ```python
 from prism_search import search, verify
@@ -223,7 +227,7 @@ for item in table["results"]:
 | 옵션 | 추가되는 것 |
 |---|---|
 | `prism-search[browser]` | 로컬 Chrome·Chromium·Edge·Brave가 없을 때 `--render auto` / `--render always`에 쓰는 Playwright 폴백입니다. 필요 시 `playwright install chromium`을 한 번 실행합니다. |
-| `prism-search[neural]` | `intfloat/multilingual-e5-small`(약 120 MB)로 다국어 순위를 매깁니다. `uvx --from 'prism-search[neural] @ git+https://github.com/tenderloinsteak/prism-search' prism-search setup --model-only`를 한 번 실행하고, MCP 명령에도 `--from 'prism-search[neural] @ git+https://github.com/tenderloinsteak/prism-search'`를 붙입니다. 모델이 준비될 때까지 검색은 어휘 모드로 응답합니다. |
+| `prism-search[neural]` | `intfloat/multilingual-e5-small`(약 120 MB)로 다국어 순위를 매깁니다. `uvx --from 'prism-search[neural]' prism-search setup --model-only`를 한 번 실행하고, MCP 명령에도 `--from 'prism-search[neural]'`를 붙입니다. 모델이 준비될 때까지 검색은 어휘 모드로 응답합니다. |
 | `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET` | HTML 대신 무료 공식 네이버 검색 API(하루 25,000회)를 씁니다. |
 | `PRISM_DISABLED_SOURCES` | 기본 출처를 이름으로 끕니다. 쉼표로 구분합니다(`prism-search doctor`가 이름을 보여 줍니다). |
 | `GH_TOKEN` | GitHub 검색 속도 제한을 높입니다. |

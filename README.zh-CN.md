@@ -2,28 +2,34 @@
 
 [English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
 
+[![PyPI](https://img.shields.io/pypi/v/prism-search.svg)](https://pypi.org/project/prism-search/) [![CI](https://github.com/tenderloinsteak/prism-search/actions/workflows/ci.yml/badge.svg)](https://github.com/tenderloinsteak/prism-search/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.tenderloinsteak%2Fprism--search-0f766e.svg)](https://registry.modelcontextprotocol.io/v0.1/servers?search=prism-search)
+
+![Prism Search — 为 AI 网页搜索提供更多依据。](docs/assets/social-preview.png)
+
 **并行核验最多 50 个 URL，将数 MB HTML 压缩为一张精简事实表；同时为没有联网搜索的本地智能体提供免 API 密钥的免费搜索。**
 
 使用 [uv](https://docs.astral.sh/uv/) 和 Python 3.11 或更高版本在本地运行。无需 API 密钥、注册、Docker 或下载模型。MIT 许可证。
 
 ## 用 uv 试一下
 
-以下命令从 GitHub 源码运行。首次运行时会安装依赖。
+以下命令通过 `uvx` 直接运行 PyPI 包。首次运行时会安装依赖。
 
 在 Claude Code、Antigravity 或 Codex 中，不必逐条抓取链接消耗上下文。将需要确认的 1–50 个链接一次性交给 Prism，即可在单次调用中拿到摘录、日期、跨域名重定向与 GitHub/PyPI/npm/crates.io 元数据表（例如 3,759 KB HTML → 4.5 KB 表格）。
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search verify https://github.com/encode/httpx https://pypi.org/project/httpx/ \
+uvx prism-search verify https://github.com/encode/httpx https://pypi.org/project/httpx/ \
   --goal 'Python httpx latest release and license' --no-expand-hubs --fast --format table
 ```
 
 如果本地模型没有联网搜索，直接把问题交给 Prism。它会返回链接和正文摘录，供模型回答时参考。
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search 'Python httpx latest release and license' --temporality versioned --fast
+uvx prism-search 'Python httpx latest release and license' --temporality versioned --fast
 ```
 
 [连接智能体](#在智能体中使用) · [Python SDK](#在-python-中使用) · [基准测试](#实测结果)
+
+[![Prism Verify 终端演示。输入 4 条 URL，读取 11 个页面，生成 4.5 KB 表格，并显示 codeium.com 到 devin.ai 的重定向。](docs/assets/terminal-demo.svg)](#url-批量核对演示)
 
 ## 在智能体中使用
 
@@ -32,8 +38,8 @@ uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search 'Pyt
 **Claude Code / Codex**
 
 ```sh
-claude mcp add prism-search -- uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search serve --mode verify
-codex mcp add prism-search -- uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search serve --mode verify
+claude mcp add prism-search -- uvx prism-search serve --mode verify
+codex mcp add prism-search -- uvx prism-search serve --mode verify
 ```
 
 **Antigravity**
@@ -43,7 +49,7 @@ codex mcp add prism-search -- uvx --from git+https://github.com/tenderloinsteak/
 ```json
 {
   "mcpServers": {
-    "prism-search": {"command": "uvx", "args": ["--from", "git+https://github.com/tenderloinsteak/prism-search", "prism-search", "serve", "--mode", "verify"]}
+    "prism-search": {"command": "uvx", "args": ["prism-search", "serve", "--mode", "verify"]}
   }
 }
 ```
@@ -53,16 +59,14 @@ codex mcp add prism-search -- uvx --from git+https://github.com/tenderloinsteak/
 Claude Desktop 和 Cursor 也可使用同样的 JSON。需要完整模式时，去掉最后两个参数。
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search serve
+uvx prism-search serve
 ```
 
 如需让智能体知道何时调用 Prism，可以安装随附技能。请指定客户端（`claude-code`、`cursor`、`codex`、`antigravity`、`gemini-cli`、`windsurf`、`hermes`），或用 `--client detected` 安装到本机检测到的所有客户端。
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search setup --skill-only --client claude-code
+uvx prism-search setup --skill-only --client claude-code
 ```
-
-[![Prism Verify 终端演示。输入 4 条 URL，读取 11 个页面，生成 4.5 KB 表格，并显示 codeium.com 到 devin.ai 的重定向。](docs/assets/terminal-demo.svg)](#url-批量核对演示)
 
 ## URL 批量核对演示
 
@@ -72,7 +76,7 @@ uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search setu
 <summary>查看演示命令</summary>
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-verify \
+uvx --from prism-search prism-verify \
   https://codeium.com/pricing \
   https://aisubscriptioncomparison.com/pricing/windsurf/ \
   https://www.verdent.ai/guides/windsurf-vs-cursor-2026 \
@@ -139,9 +143,9 @@ filtered: 3 expired, 0 duplicates, 0 login walls, 19 JavaScript-only
 ## CLI 与本地证据
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search doctor
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search "Python 3.14 what's new" --fast
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search "free exhibitions in Seoul this month" --region kr --live --must-be-active
+uvx prism-search doctor
+uvx prism-search "Python 3.14 what's new" --fast
+uvx prism-search "free exhibitions in Seoul this month" --region kr --live --must-be-active
 ```
 
 `--fast` 将搜索时间预算设为 5 秒。在终端中输出文本，通过管道传递时输出 JSON。每次搜索都会输出两个句柄：`fr_…` 用于扩展同一个搜索，`ev_…` 用于离线读取已保存的证据。
@@ -149,14 +153,14 @@ uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search "fre
 运行下面的命令时，请换成你自己的搜索结果中显示的句柄。
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search expand fr_1eb7211b                       # 用新措辞、链接和其他语言扩展
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search inspect ev_1672e01c --view passages      # 读取保留的结果（无需联网）
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search inspect ev_1672e01c --view expired       # 查看被排除的结果及原因
+uvx prism-search expand fr_1eb7211b                       # 用新措辞、链接和其他语言扩展
+uvx prism-search inspect ev_1672e01c --view passages      # 读取保留的结果（无需联网）
+uvx prism-search inspect ev_1672e01c --view expired       # 查看被排除的结果及原因
 ```
 
 ## 在 Python 中使用
 
-在 uv 项目中运行 `uv add git+https://github.com/tenderloinsteak/prism-search` 安装 SDK。
+在 uv 项目中运行 `uv add prism-search` 安装 SDK。
 
 ```python
 from prism_search import search, verify
@@ -223,7 +227,7 @@ for item in table["results"]:
 | 选项 | 增加的功能 |
 |---|---|
 | `prism-search[browser]` | 本机未安装 Chrome / Chromium / Edge / Brave 时，为 `--render auto` / `--render always` 提供 Playwright 回退。按需执行一次 `playwright install chromium` 即可。 |
-| `prism-search[neural]` | 使用 `intfloat/multilingual-e5-small`（约 120 MB）进行多语言排序。先运行一次 `uvx --from 'prism-search[neural] @ git+https://github.com/tenderloinsteak/prism-search' prism-search setup --model-only`，并在 MCP 命令中同样加上 `--from 'prism-search[neural] @ git+https://github.com/tenderloinsteak/prism-search'`。模型就绪前，搜索以词法模式响应。 |
+| `prism-search[neural]` | 使用 `intfloat/multilingual-e5-small`（约 120 MB）进行多语言排序。先运行一次 `uvx --from 'prism-search[neural]' prism-search setup --model-only`，并在 MCP 命令中同样加上 `--from 'prism-search[neural]'`。模型就绪前，搜索以词法模式响应。 |
 | `NAVER_CLIENT_ID`、`NAVER_CLIENT_SECRET` | 使用免费的官方 Naver 搜索 API（每天 25,000 次）替代 HTML。 |
 | `PRISM_DISABLED_SOURCES` | 按名称关闭内置来源，用逗号分隔（`prism-search doctor` 会列出名称）。 |
 | `GH_TOKEN` | 提高 GitHub 搜索的限流上限。 |

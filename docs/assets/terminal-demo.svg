@@ -1,27 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="288" viewBox="0 0 960 288" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="410" viewBox="0 0 960 410" role="img" aria-labelledby="title desc">
   <title id="title">Prism Verify terminal demo</title>
-  <desc id="desc">Abbreviated live output from 4 December 2026. Four URLs yielded 11 pages, including seven linked pages. 3,759 KB of HTML became a 4.5 KB table. codeium.com/pricing redirected to devin.ai/pricing.</desc>
+  <desc id="desc">Abbreviated live output from 4 December 2026. Four pricing URLs yielded 11 pages (7 via 2-hop), compressing 3,759 KB of HTML into a 4.5 KB table and exposing codeium.com/pricing redirecting to devin.ai/pricing.</desc>
   <style>
-    text { font-family: ui-monospace, Menlo, Monaco, Consolas, monospace; font-size: 18px; }
+    text { font-family: ui-monospace, Menlo, Monaco, Consolas, monospace; font-size: 15px; }
+    .hdr { font-size: 14px; }
+    .sm { font-size: 13.5px; }
     .muted { fill: #aebdd2; }
     .main { fill: #f3f6fb; }
     .accent { fill: #82e0cc; }
-    .result { animation: appear .65s .35s both ease-out; }
+    .warn { fill: #f4bf75; }
+    .rule { stroke: #2c3c52; }
+    .result { animation: appear .65s .3s both ease-out; }
     @keyframes appear { from { opacity: .65; } to { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) { .result { animation: none; } }
   </style>
-  <rect x=".5" y=".5" width="959" height="287" rx="13" fill="#121a28" stroke="#34465e"/>
-  <path d="M1 46h958" stroke="#34465e"/>
-  <circle cx="28" cy="23" r="4" fill="#82e0cc"/>
-  <text x="44" y="29" class="main">prism-verify</text>
-  <text x="932" y="29" text-anchor="end" class="muted" style="font-size:14px">Live run · 4 Dec 2026</text>
-  <text x="28" y="81" class="main"><tspan class="accent">$</tspan> uvx --from prism-search prism-verify [4 URLs] --format table</text>
+  <rect x=".5" y=".5" width="959" height="409" rx="13" fill="#121a28" stroke="#34465e"/>
+  <path d="M1 44h958" stroke="#34465e"/>
+  <circle cx="26" cy="22" r="5" fill="#e06c75"/>
+  <circle cx="44" cy="22" r="5" fill="#f4bf75"/>
+  <circle cx="62" cy="22" r="5" fill="#82e0cc"/>
+  <text x="84" y="27" class="main hdr">prism-verify</text>
+  <text x="932" y="27" text-anchor="end" class="muted hdr">Live run · 4 Dec 2026</text>
+
+  <text x="28" y="76" class="main"><tspan class="accent">$</tspan> uvx --from prism-search prism-verify [4 pricing URLs] --format table</text>
+
   <g class="result">
-    <text x="28" y="125" class="main">Verified 11 page(s) (7 via 2-hop)</text>
-    <text x="28" y="154" class="accent">3759 KB HTML → 4.5 KB table</text>
-    <text x="28" y="185" class="muted">… table rows omitted …</text>
-    <path d="M28 204h904" stroke="#34465e"/>
-    <text x="28" y="234" class="main">Redirects (1)</text>
-    <text x="28" y="262" class="accent">https://codeium.com/pricing → https://devin.ai/pricing</text>
+    <text x="28" y="108" class="accent">Verified 11 page(s) (7 via 2-hop) · 3,759 KB HTML → 4.5 KB table · handle: ev_…</text>
+
+    <path d="M28 124h904" class="rule"/>
+    <text x="28" y="146" class="muted sm">#</text>
+    <text x="58" y="146" class="muted sm">Source</text>
+    <text x="360" y="146" class="muted sm">Status</text>
+    <text x="515" y="146" class="muted sm">Key Facts &amp; Excerpt</text>
+    <path d="M28 158h904" class="rule"/>
+
+    <text x="28" y="184" class="main sm">1</text>
+    <text x="58" y="184" class="accent sm">devin.ai/pricing (from codeium.com)</text>
+    <text x="360" y="184" class="warn sm">redirected</text>
+    <text x="515" y="184" class="main sm">Codeium URL redirected; Core / Teams plans…</text>
+
+    <path d="M28 200h904" class="rule"/>
+    <text x="28" y="226" class="main sm">2</text>
+    <text x="58" y="226" class="main sm">aisubscriptioncomparison.com/…/windsurf</text>
+    <text x="360" y="226" class="accent sm">verified · 2026</text>
+    <text x="515" y="226" class="main sm">Windsurf Pro $15/mo, Teams $30/user/mo…</text>
+
+    <path d="M28 242h904" class="rule"/>
+    <text x="28" y="268" class="main sm">3</text>
+    <text x="58" y="268" class="main sm">usagebar.com/blog/cursor-pricing…</text>
+    <text x="360" y="268" class="accent sm">verified · 2026</text>
+    <text x="515" y="268" class="main sm">Cursor Pro $20/mo, Ultra $200/mo tiers…</text>
+
+    <path d="M28 284h904" class="rule"/>
+    <text x="28" y="308" class="muted sm">… 8 more verified rows (2-hop pricing docs &amp; release changelogs)</text>
+
+    <rect x="28" y="328" width="904" height="58" rx="8" fill="#182334" stroke="#2c3c52"/>
+    <text x="44" y="352" class="main sm">Redirects (1)</text>
+    <text x="44" y="374" class="accent sm">https://codeium.com/pricing  →  https://devin.ai/pricing</text>
   </g>
 </svg>

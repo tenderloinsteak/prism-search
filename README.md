@@ -2,28 +2,34 @@
 
 [English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
 
+[![PyPI](https://img.shields.io/pypi/v/prism-search.svg)](https://pypi.org/project/prism-search/) [![CI](https://github.com/tenderloinsteak/prism-search/actions/workflows/ci.yml/badge.svg)](https://github.com/tenderloinsteak/prism-search/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.tenderloinsteak%2Fprism--search-0f766e.svg)](https://registry.modelcontextprotocol.io/v0.1/servers?search=prism-search)
+
+![Prism Search — More evidence for AI web search.](docs/assets/social-preview.png)
+
 **Verify up to 50 URLs in parallel and compress megabytes of HTML into one compact fact table — or give local agents free, zero-API-key web search.**
 
 Run locally with [uv](https://docs.astral.sh/uv/) and Python 3.11+. No API key, signup, Docker or model download required. MIT license.
 
 ## Try it with uv
 
-Run these commands from the GitHub source. The first run installs dependencies.
+Run these commands directly from PyPI with `uvx`. The first run installs dependencies.
 
 Already using Claude Code, Antigravity or Codex? Don’t burn context fetching links one by one. Hand Prism 1–50 candidate URLs to extract excerpts, dates, cross-domain redirects and GitHub/PyPI/npm/crates.io metadata in one call (e.g., 3,759 KB HTML → 4.5 KB table).
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search verify https://github.com/encode/httpx https://pypi.org/project/httpx/ \
+uvx prism-search verify https://github.com/encode/httpx https://pypi.org/project/httpx/ \
   --goal 'Python httpx latest release and license' --no-expand-hubs --fast --format table
 ```
 
 Running a local model without web search? Send the question directly to Prism and get links and excerpts to pass back to your model.
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search 'Python httpx latest release and license' --temporality versioned --fast
+uvx prism-search 'Python httpx latest release and license' --temporality versioned --fast
 ```
 
 [Connect an agent](#use-it-from-your-agent) · [Python SDK](#use-it-from-python) · [Benchmarks](#measured-results)
+
+[![Prism Verify terminal demo. Four input URLs returned 11 pages and a 4.5 KB table, with a redirect from codeium.com to devin.ai.](docs/assets/terminal-demo.svg)](#batch-url-demo)
 
 ## Use it from your agent
 
@@ -32,8 +38,8 @@ Choose the verify profile if the agent already searches. It exposes two tools an
 **Claude Code / Codex**
 
 ```sh
-claude mcp add prism-search -- uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search serve --mode verify
-codex mcp add prism-search -- uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search serve --mode verify
+claude mcp add prism-search -- uvx prism-search serve --mode verify
+codex mcp add prism-search -- uvx prism-search serve --mode verify
 ```
 
 **Antigravity**
@@ -43,7 +49,7 @@ Open MCP Servers → Manage MCP Servers → View raw config in the IDE and merge
 ```json
 {
   "mcpServers": {
-    "prism-search": {"command": "uvx", "args": ["--from", "git+https://github.com/tenderloinsteak/prism-search", "prism-search", "serve", "--mode", "verify"]}
+    "prism-search": {"command": "uvx", "args": ["prism-search", "serve", "--mode", "verify"]}
   }
 }
 ```
@@ -53,16 +59,14 @@ Open MCP Servers → Manage MCP Servers → View raw config in the IDE and merge
 Use the same JSON in Claude Desktop or Cursor. For the full profile, remove the last two arguments.
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search serve
+uvx prism-search serve
 ```
 
 Install the optional skill to teach the agent when to call Prism. Name the client (`claude-code`, `cursor`, `codex`, `antigravity`, `gemini-cli`, `windsurf`, `hermes`), or use `--client detected` for every client found on this machine.
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search setup --skill-only --client claude-code
+uvx prism-search setup --skill-only --client claude-code
 ```
-
-[![Prism Verify terminal demo. Four input URLs returned 11 pages and a 4.5 KB table, with a redirect from codeium.com to devin.ai.](docs/assets/terminal-demo.svg)](#batch-url-demo)
 
 ## Batch URL demo
 
@@ -72,7 +76,7 @@ In a live run on 4 December 2026, four input URLs returned 11 pages, including s
 <summary>Reproduce the recorded run</summary>
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-verify \
+uvx --from prism-search prism-verify \
   https://codeium.com/pricing \
   https://aisubscriptioncomparison.com/pricing/windsurf/ \
   https://www.verdent.ai/guides/windsurf-vs-cursor-2026 \
@@ -139,9 +143,9 @@ The 19 JavaScript-only pages were 10 Google News redirects, 6 MSN articles and t
 ## CLI and retained evidence
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search doctor
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search "Python 3.14 what's new" --fast
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search "free exhibitions in Seoul this month" --region kr --live --must-be-active
+uvx prism-search doctor
+uvx prism-search "Python 3.14 what's new" --fast
+uvx prism-search "free exhibitions in Seoul this month" --region kr --live --must-be-active
 ```
 
 `--fast` sets a 5-second search budget. Output is plain text in a terminal and JSON when piped. Every search prints two handles: `fr_…` to widen the same search and `ev_…` to read the stored evidence offline.
@@ -149,14 +153,14 @@ uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search "fre
 Expand or inspect using the handles printed by your own search.
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search expand fr_1eb7211b                       # try new wording, links and languages
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search inspect ev_1672e01c --view passages      # read what was kept, no network
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search inspect ev_1672e01c --view expired       # see what was dropped and why
+uvx prism-search expand fr_1eb7211b                       # try new wording, links and languages
+uvx prism-search inspect ev_1672e01c --view passages      # read what was kept, no network
+uvx prism-search inspect ev_1672e01c --view expired       # see what was dropped and why
 ```
 
 ## Use it from Python
 
-Install the SDK into a uv project with `uv add git+https://github.com/tenderloinsteak/prism-search`.
+Install the SDK into a uv project with `uv add prism-search`.
 
 ```python
 from prism_search import search, verify
@@ -223,7 +227,7 @@ None of these are required.
 | Option | What it adds |
 |---|---|
 | `prism-search[browser]` | Optional Playwright Chromium fallback when no system Chrome/Chromium/Edge/Brave is installed (`--render auto` / `--render always`). Run `uvx --from 'prism-search[browser]' playwright install chromium` once if using this extra. |
-| `prism-search[neural]` | Multilingual ranking with `intfloat/multilingual-e5-small` (about 120 MB). Run `uvx --from 'prism-search[neural] @ git+https://github.com/tenderloinsteak/prism-search' prism-search setup --model-only` once, then use `--from 'prism-search[neural] @ git+https://github.com/tenderloinsteak/prism-search'` in your MCP command too. Search answers in lexical mode until the model is ready. |
+| `prism-search[neural]` | Multilingual ranking with `intfloat/multilingual-e5-small` (about 120 MB). Run `uvx --from 'prism-search[neural]' prism-search setup --model-only` once, then use `--from 'prism-search[neural]'` in your MCP command too. Search answers in lexical mode until the model is ready. |
 | `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET` | Uses the free official Naver Search API (25,000 calls/day) instead of HTML. |
 | `PRISM_DISABLED_SOURCES` | Turns off built-in sources by name, comma-separated (`prism-search doctor` lists them). |
 | `GH_TOKEN` | Raises the GitHub search rate limit. |

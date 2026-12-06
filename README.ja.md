@@ -2,28 +2,34 @@
 
 [English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
 
+[![PyPI](https://img.shields.io/pypi/v/prism-search.svg)](https://pypi.org/project/prism-search/) [![CI](https://github.com/tenderloinsteak/prism-search/actions/workflows/ci.yml/badge.svg)](https://github.com/tenderloinsteak/prism-search/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.tenderloinsteak%2Fprism--search-0f766e.svg)](https://registry.modelcontextprotocol.io/v0.1/servers?search=prism-search)
+
+![Prism Search — AI Web検索のための根拠収集。](docs/assets/social-preview.png)
+
 **最大 50 件の URL を並列検証して数 MB の HTML を 1 枚のコンパクトな根拠表に圧縮し、Web 検索のないローカルエージェントには API キー不要の無料検索を提供します。**
 
 [uv](https://docs.astral.sh/uv/) と Python 3.11 以上でローカル実行できます。API キー、登録、Docker、モデルのダウンロードは不要です。MIT ライセンス。
 
 ## uv で試す
 
-以下のコマンドは GitHub のソースから実行します。初回に依存パッケージをインストールします。
+以下のコマンドは PyPI パッケージを `uvx` で直接実行します。初回に依存パッケージをインストールします。
 
 Claude Code、Antigravity、Codex でリンクを 1 件ずつ開いてコンテキストを消費する必要はありません。確認したい 1〜50 件の URL をまとめて Prism に渡せば、抜粋・日付・ドメインリダイレクト・GitHub/PyPI/npm/crates.io メタデータを 1 枚の表で返します（例: 3,759 KB HTML → 4.5 KB 表）。
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search verify https://github.com/encode/httpx https://pypi.org/project/httpx/ \
+uvx prism-search verify https://github.com/encode/httpx https://pypi.org/project/httpx/ \
   --goal 'Python httpx latest release and license' --no-expand-hubs --fast --format table
 ```
 
 Web 検索機能のないローカルモデルでは、質問を直接 Prism に渡せます。回答の根拠に使えるリンクと本文の抜粋が返ります。
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search 'Python httpx latest release and license' --temporality versioned --fast
+uvx prism-search 'Python httpx latest release and license' --temporality versioned --fast
 ```
 
 [エージェントと連携](#エージェントから使う) · [Python SDK](#python-から使う) · [ベンチマーク](#計測結果)
+
+[![Prism Verify のデモ。入力 URL 4 件から 11 ページと 4.5 KB の表を取得し、codeium.com から devin.ai への転送を表示。](docs/assets/terminal-demo.svg)](#url-一括確認のデモ)
 
 ## エージェントから使う
 
@@ -32,8 +38,8 @@ Web 検索機能がある場合は検証モードを選びます。利用でき�
 **Claude Code / Codex**
 
 ```sh
-claude mcp add prism-search -- uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search serve --mode verify
-codex mcp add prism-search -- uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search serve --mode verify
+claude mcp add prism-search -- uvx prism-search serve --mode verify
+codex mcp add prism-search -- uvx prism-search serve --mode verify
 ```
 
 **Antigravity**
@@ -43,7 +49,7 @@ IDE の MCP Servers → Manage MCP Servers → View raw config を開き、既�
 ```json
 {
   "mcpServers": {
-    "prism-search": {"command": "uvx", "args": ["--from", "git+https://github.com/tenderloinsteak/prism-search", "prism-search", "serve", "--mode", "verify"]}
+    "prism-search": {"command": "uvx", "args": ["prism-search", "serve", "--mode", "verify"]}
   }
 }
 ```
@@ -53,16 +59,14 @@ IDE の MCP Servers → Manage MCP Servers → View raw config を開き、既�
 Claude Desktop と Cursor でも同じ JSON が使えます。全機能モードでは末尾の引数 2 つを削除します。
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search serve
+uvx prism-search serve
 ```
 
 Prism を呼び出す条件をエージェントに伝えるには、オプションのスキルをインストールします。インストール先のクライアント（`claude-code`、`cursor`、`codex`、`antigravity`、`gemini-cli`、`windsurf`、`hermes`）を指定するか、このマシンで見つかったすべてのクライアントに入れる場合は `--client detected` を使います。
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search setup --skill-only --client claude-code
+uvx prism-search setup --skill-only --client claude-code
 ```
-
-[![Prism Verify のデモ。入力 URL 4 件から 11 ページと 4.5 KB の表を取得し、codeium.com から devin.ai への転送を表示。](docs/assets/terminal-demo.svg)](#url-一括確認のデモ)
 
 ## URL 一括確認のデモ
 
@@ -72,7 +76,7 @@ uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search setu
 <summary>デモのコマンドを表示</summary>
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-verify \
+uvx --from prism-search prism-verify \
   https://codeium.com/pricing \
   https://aisubscriptioncomparison.com/pricing/windsurf/ \
   https://www.verdent.ai/guides/windsurf-vs-cursor-2026 \
@@ -139,9 +143,9 @@ JavaScript のみの 19 件は、Google ニュースのリダイレクト 10 件
 ## CLI と保存した根拠
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search doctor
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search "Python 3.14 what's new" --fast
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search "東京 無料 展覧会 今月" --region jp --live --must-be-active
+uvx prism-search doctor
+uvx prism-search "Python 3.14 what's new" --fast
+uvx prism-search "東京 無料 展覧会 今月" --region jp --live --must-be-active
 ```
 
 `--fast` は検索時間の予算を 5 秒にします。ターミナルではテキスト、パイプに渡すと JSON で出力します。すべての検索は二つのハンドルを出力します。`fr_…` は同じ検索を広げるため、`ev_…` は保存された根拠をオフラインで読むために使います。
@@ -149,14 +153,14 @@ uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search "東
 以下のハンドルは、ご自身の検索結果に表示された値に置き換えてください。
 
 ```sh
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search expand fr_1eb7211b                       # 新しい表現・リンク・他言語で広げる
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search inspect ev_1672e01c --view passages      # 残した結果を読む（ネットワーク不要）
-uvx --from git+https://github.com/tenderloinsteak/prism-search prism-search inspect ev_1672e01c --view expired       # 除外した結果と理由を見る
+uvx prism-search expand fr_1eb7211b                       # 新しい表現・リンク・他言語で広げる
+uvx prism-search inspect ev_1672e01c --view passages      # 残した結果を読む（ネットワーク不要）
+uvx prism-search inspect ev_1672e01c --view expired       # 除外した結果と理由を見る
 ```
 
 ## Python から使う
 
-uv プロジェクトでは `uv add git+https://github.com/tenderloinsteak/prism-search` で SDK をインストールします。
+uv プロジェクトでは `uv add prism-search` で SDK をインストールします。
 
 ```python
 from prism_search import search, verify
@@ -223,7 +227,7 @@ for item in table["results"]:
 | オプション | 追加されるもの |
 |---|---|
 | `prism-search[browser]` | システムに Chrome / Chromium / Edge / Brave がない場合の `--render auto` / `--render always` 用 Playwright フォールバック。必要に応じて `playwright install chromium` を 1 回実行します。 |
-| `prism-search[neural]` | `intfloat/multilingual-e5-small`（約 120 MB）による多言語ランキング。`uvx --from 'prism-search[neural] @ git+https://github.com/tenderloinsteak/prism-search' prism-search setup --model-only` を一度実行し、MCP コマンドにも `--from 'prism-search[neural] @ git+https://github.com/tenderloinsteak/prism-search'` を付けます。モデルの準備が終わるまで、検索は語彙モードで応答します。 |
+| `prism-search[neural]` | `intfloat/multilingual-e5-small`（約 120 MB）による多言語ランキング。`uvx --from 'prism-search[neural]' prism-search setup --model-only` を一度実行し、MCP コマンドにも `--from 'prism-search[neural]'` を付けます。モデルの準備が終わるまで、検索は語彙モードで応答します。 |
 | `NAVER_CLIENT_ID`、`NAVER_CLIENT_SECRET` | HTML の代わりに無料の公式 NAVER 検索 API（1 日 25,000 回）を使います。 |
 | `PRISM_DISABLED_SOURCES` | 組み込みの情報源を名前で無効にします。カンマ区切りです（名前は `prism-search doctor` で確認できます）。 |
 | `GH_TOKEN` | GitHub 検索のレート制限を引き上げます。 |

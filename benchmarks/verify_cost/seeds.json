@@ -1,0 +1,30 @@
+{
+  "packages": {
+    "goal": "Latest released version of each package",
+    "split": {"5": [2, 2, 1], "15": [6, 5, 4], "30": [12, 8, 10]},
+    "pypi": ["requests", "httpx", "numpy", "pandas", "flask", "django", "fastapi", "pydantic", "sqlalchemy", "pytest", "rich", "typer", "click", "black", "ruff", "uvicorn", "boto3", "scipy", "matplotlib", "jinja2", "attrs", "polars", "aiohttp", "celery"],
+    "npm": ["react", "vue", "express", "lodash", "typescript", "vite", "next", "axios", "zod", "eslint", "prettier", "webpack", "svelte", "chalk", "commander", "dayjs", "esbuild", "rollup"],
+    "crates": ["serde", "tokio", "clap", "rand", "reqwest", "anyhow", "thiserror", "regex", "rayon", "hyper", "axum", "chrono", "log", "itertools", "syn", "bytes", "tracing", "uuid"]
+  },
+  "github": {
+    "goal": "License and latest release tag of each repository",
+    "allowed_licenses": ["MIT", "Apache-2.0", "BSD-3-Clause"],
+    "repos": [
+      "encode/httpx", "pallets/flask", "fastapi/fastapi", "pydantic/pydantic", "fastapi/typer",
+      "Textualize/rich", "pytest-dev/pytest", "pandas-dev/pandas", "scikit-learn/scikit-learn", "psf/black",
+      "astral-sh/ruff", "facebook/react", "vuejs/core", "vitejs/vite", "vercel/next.js",
+      "sveltejs/svelte", "expressjs/express", "axios/axios", "colinhacks/zod", "prettier/prettier",
+      "eslint/eslint", "webpack/webpack", "microsoft/TypeScript", "microsoft/vscode", "denoland/deno",
+      "tokio-rs/tokio", "tokio-rs/axum", "junegunn/fzf", "cli/cli", "kubernetes/kubernetes",
+      "helm/helm", "prometheus/prometheus", "docker/compose", "moby/moby", "containerd/containerd",
+      "etcd-io/etcd", "traefik/traefik", "caddyserver/caddy", "gohugoio/hugo", "gin-gonic/gin",
+      "spf13/cobra", "tailwindlabs/tailwindcss", "sveltejs/kit", "remix-run/react-router", "mui/material-ui",
+      "storybookjs/storybook", "pnpm/pnpm", "electron/electron", "microsoft/playwright", "puppeteer/puppeteer",
+      "jestjs/jest", "vitest-dev/vitest", "langchain-ai/langchain", "huggingface/transformers", "ollama/ollama",
+      "ggml-org/llama.cpp", "openai/openai-python", "anthropics/anthropic-sdk-python", "modelcontextprotocol/python-sdk", "streamlit/streamlit",
+      "gradio-app/gradio", "mlflow/mlflow", "duckdb/duckdb", "valkey-io/valkey", "nats-io/nats-server",
+      "home-assistant/core", "excalidraw/excalidraw", "mermaid-js/mermaid", "nestjs/nest", "prisma/prisma",
+      "drizzle-team/drizzle-orm", "supabase/supabase"
+    ]
+  }
+}

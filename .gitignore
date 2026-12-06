@@ -24,3 +24,6 @@ build/
 .env
 .env.*
 .commandcode/
+
+# Verify cost benchmark: local page snapshots (third-party content)
+benchmarks/verify_cost/snapshots/

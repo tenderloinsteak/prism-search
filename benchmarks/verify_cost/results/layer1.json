@@ -1,0 +1,970 @@
+{
+  "summary": {
+    "raw": {
+      "tokens": 11574302,
+      "found": 118,
+      "facts": 150,
+      "recall": 0.7866666666666666,
+      "tokens_per_found": 98087.30508474576,
+      "median_token_ratio_vs_md5k": 178.4436838572596
+    },
+    "md_full": {
+      "tokens": 1751644,
+      "found": 117,
+      "facts": 150,
+      "recall": 0.78,
+      "tokens_per_found": 14971.31623931624,
+      "median_token_ratio_vs_md5k": 12.259001543461304
+    },
+    "md": {
+      "tokens": 290253,
+      "found": 58,
+      "facts": 150,
+      "recall": 0.38666666666666666,
+      "tokens_per_found": 5004.362068965517,
+      "median_token_ratio_vs_md5k": 2.2659428757602993
+    },
+    "md5k": {
+      "tokens": 63992,
+      "found": 42,
+      "facts": 150,
+      "recall": 0.28,
+      "tokens_per_found": 1523.6190476190477,
+      "median_token_ratio_vs_md5k": 1.0
+    },
+    "prism_mcp": {
+      "tokens": 58756,
+      "found": 134,
+      "facts": 150,
+      "recall": 0.8933333333333333,
+      "tokens_per_found": 438.4776119402985,
+      "median_token_ratio_vs_md5k": 0.9918547347408404
+    },
+    "prism_table": {
+      "tokens": 9221,
+      "found": 110,
+      "facts": 150,
+      "recall": 0.7333333333333333,
+      "tokens_per_found": 83.82727272727273,
+      "median_token_ratio_vs_md5k": 0.15777643580964
+    },
+    "prism_mcp_nolinks": {
+      "tokens": 49316,
+      "found": 134,
+      "facts": 150,
+      "recall": 0.8933333333333333,
+      "tokens_per_found": 368.02985074626866,
+      "median_token_ratio_vs_md5k": 0.8424027371529174
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "pkg-05",
+      "category": "package_registries",
+      "batch_size": 5,
+      "captured_at": "2026-12-06T09:49:52Z",
+      "drifted_facts": [],
+      "pages_status_200": 3,
+      "prism": {
+        "replay_misses": [
+          "GET https://registry.npmjs.org/react/latest"
+        ],
+        "deadline_reached": false,
+        "elapsed_ms": 159,
+        "scoring_mode": "lexical_fallback",
+        "results": 4,
+        "failed": 0,
+        "needs_browser": 3
+      },
+      "arms": {
+        "raw": {
+          "bytes": 524468,
+          "tokens": 141775,
+          "facts": 5,
+          "found": 2,
+          "found_anywhere": 2,
+          "recall": 0.4,
+          "tokens_per_found": 70887.5,
+          "missed": [
+            "f3",
+            "f4",
+            "f5"
+          ]
+        },
+        "md_full": {
+          "bytes": 107247,
+          "tokens": 40005,
+          "facts": 5,
+          "found": 2,
+          "found_anywhere": 2,
+          "recall": 0.4,
+          "tokens_per_found": 20002.5,
+          "missed": [
+            "f3",
+            "f4",
+            "f5"
+          ]
+        },
+        "md": {
+          "bytes": 12530,
+          "tokens": 3409,
+          "facts": 5,
+          "found": 2,
+          "found_anywhere": 2,
+          "recall": 0.4,
+          "tokens_per_found": 1704.5,
+          "missed": [
+            "f3",
+            "f4",
+            "f5"
+          ]
+        },
+        "md5k": {
+          "bytes": 10347,
+          "tokens": 2881,
+          "facts": 5,
+          "found": 2,
+          "found_anywhere": 2,
+          "recall": 0.4,
+          "tokens_per_found": 1440.5,
+          "missed": [
+            "f3",
+            "f4",
+            "f5"
+          ]
+        },
+        "prism_mcp": {
+          "bytes": 9745,
+          "tokens": 3031,
+          "facts": 5,
+          "found": 4,
+          "found_anywhere": 4,
+          "recall": 0.8,
+          "tokens_per_found": 757.75,
+          "missed": [
+            "f3"
+          ]
+        },
+        "prism_table": {
+          "bytes": 1493,
+          "tokens": 466,
+          "facts": 5,
+          "found": 4,
+          "found_anywhere": 4,
+          "recall": 0.8,
+          "tokens_per_found": 116.5,
+          "missed": [
+            "f3"
+          ]
+        },
+        "prism_mcp_nolinks": {
+          "bytes": 8187,
+          "tokens": 2600,
+          "facts": 5,
+          "found": 4,
+          "found_anywhere": 4,
+          "recall": 0.8,
+          "tokens_per_found": 650.0,
+          "missed": [
+            "f3"
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "pkg-15",
+      "category": "package_registries",
+      "batch_size": 15,
+      "captured_at": "2026-12-06T09:49:58Z",
+      "drifted_facts": [],
+      "pages_status_200": 10,
+      "prism": {
+        "replay_misses": [],
+        "deadline_reached": false,
+        "elapsed_ms": 834,
+        "scoring_mode": "lexical_fallback",
+        "results": 13,
+        "failed": 2,
+        "needs_browser": 10
+      },
+      "arms": {
+        "raw": {
+          "bytes": 4304233,
+          "tokens": 1174862,
+          "facts": 15,
+          "found": 5,
+          "found_anywhere": 5,
+          "recall": 0.3333333333333333,
+          "tokens_per_found": 234972.4,
+          "missed": [
+            "f4",
+            "f7",
+            "f8",
+            "f9",
+            "f10",
+            "f11",
+            "f12",
+            "f13",
+            "f14",
+            "f15"
+          ]
+        },
+        "md_full": {
+          "bytes": 1130215,
+          "tokens": 401228,
+          "facts": 15,
+          "found": 5,
+          "found_anywhere": 5,
+          "recall": 0.3333333333333333,
+          "tokens_per_found": 80245.6,
+          "missed": [
+            "f4",
+            "f7",
+            "f8",
+            "f9",
+            "f10",
+            "f11",
+            "f12",
+            "f13",
+            "f14",
+            "f15"
+          ]
+        },
+        "md": {
+          "bytes": 253358,
+          "tokens": 75829,
+          "facts": 15,
+          "found": 5,
+          "found_anywhere": 5,
+          "recall": 0.3333333333333333,
+          "tokens_per_found": 15165.8,
+          "missed": [
+            "f4",
+            "f7",
+            "f8",
+            "f9",
+            "f10",
+            "f11",
+            "f12",
+            "f13",
+            "f14",
+            "f15"
+          ]
+        },
+        "md5k": {
+          "bytes": 26555,
+          "tokens": 6640,
+          "facts": 15,
+          "found": 2,
+          "found_anywhere": 2,
+          "recall": 0.13333333333333333,
+          "tokens_per_found": 3320.0,
+          "missed": [
+            "f2",
+            "f4",
+            "f5",
+            "f6",
+            "f7",
+            "f8",
+            "f9",
+            "f10",
+            "f11",
+            "f12",
+            "f13",
+            "f14",
+            "f15"
+          ]
+        },
+        "prism_mcp": {
+          "bytes": 24435,
+          "tokens": 7940,
+          "facts": 15,
+          "found": 13,
+          "found_anywhere": 14,
+          "recall": 0.8666666666666667,
+          "tokens_per_found": 610.7692307692307,
+          "missed": [
+            "f1",
+            "f2"
+          ]
+        },
+        "prism_table": {
+          "bytes": 3710,
+          "tokens": 1270,
+          "facts": 15,
+          "found": 13,
+          "found_anywhere": 13,
+          "recall": 0.8666666666666667,
+          "tokens_per_found": 97.6923076923077,
+          "missed": [
+            "f1",
+            "f2"
+          ]
+        },
+        "prism_mcp_nolinks": {
+          "bytes": 20712,
+          "tokens": 6891,
+          "facts": 15,
+          "found": 13,
+          "found_anywhere": 14,
+          "recall": 0.8666666666666667,
+          "tokens_per_found": 530.0769230769231,
+          "missed": [
+            "f1",
+            "f2"
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "pkg-30",
+      "category": "package_registries",
+      "batch_size": 30,
+      "captured_at": "2026-12-06T09:50:05Z",
+      "drifted_facts": [],
+      "pages_status_200": 22,
+      "prism": {
+        "replay_misses": [],
+        "deadline_reached": false,
+        "elapsed_ms": 1041,
+        "scoring_mode": "lexical_fallback",
+        "results": 25,
+        "failed": 6,
+        "needs_browser": 19
+      },
+      "arms": {
+        "raw": {
+          "bytes": 10912160,
+          "tokens": 2943816,
+          "facts": 30,
+          "found": 11,
+          "found_anywhere": 21,
+          "recall": 0.36666666666666664,
+          "tokens_per_found": 267619.63636363635,
+          "missed": [
+            "f5",
+            "f13",
+            "f14",
+            "f15",
+            "f16",
+            "f17",
+            "f18",
+            "f19",
+            "f20",
+            "f21",
+            "f22",
+            "f23",
+            "f24",
+            "f25",
+            "f26",
+            "f27",
+            "f28",
+            "f29",
+            "f30"
+          ]
+        },
+        "md_full": {
+          "bytes": 2464451,
+          "tokens": 899518,
+          "facts": 30,
+          "found": 11,
+          "found_anywhere": 21,
+          "recall": 0.36666666666666664,
+          "tokens_per_found": 81774.36363636363,
+          "missed": [
+            "f5",
+            "f13",
+            "f14",
+            "f15",
+            "f16",
+            "f17",
+            "f18",
+            "f19",
+            "f20",
+            "f21",
+            "f22",
+            "f23",
+            "f24",
+            "f25",
+            "f26",
+            "f27",
+            "f28",
+            "f29",
+            "f30"
+          ]
+        },
+        "md": {
+          "bytes": 462086,
+          "tokens": 133591,
+          "facts": 30,
+          "found": 11,
+          "found_anywhere": 12,
+          "recall": 0.36666666666666664,
+          "tokens_per_found": 12144.636363636364,
+          "missed": [
+            "f5",
+            "f13",
+            "f14",
+            "f15",
+            "f16",
+            "f17",
+            "f18",
+            "f19",
+            "f20",
+            "f21",
+            "f22",
+            "f23",
+            "f24",
+            "f25",
+            "f26",
+            "f27",
+            "f28",
+            "f29",
+            "f30"
+          ]
+        },
+        "md5k": {
+          "bytes": 58945,
+          "tokens": 14320,
+          "facts": 30,
+          "found": 8,
+          "found_anywhere": 9,
+          "recall": 0.26666666666666666,
+          "tokens_per_found": 1790.0,
+          "missed": [
+            "f3",
+            "f4",
+            "f5",
+            "f6",
+            "f13",
+            "f14",
+            "f15",
+            "f16",
+            "f17",
+            "f18",
+            "f19",
+            "f20",
+            "f21",
+            "f22",
+            "f23",
+            "f24",
+            "f25",
+            "f26",
+            "f27",
+            "f28",
+            "f29",
+            "f30"
+          ]
+        },
+        "prism_mcp": {
+          "bytes": 44080,
+          "tokens": 14172,
+          "facts": 30,
+          "found": 25,
+          "found_anywhere": 25,
+          "recall": 0.8333333333333334,
+          "tokens_per_found": 566.88,
+          "missed": [
+            "f1",
+            "f7",
+            "f9",
+            "f10",
+            "f11"
+          ]
+        },
+        "prism_table": {
+          "bytes": 6510,
+          "tokens": 2273,
+          "facts": 30,
+          "found": 25,
+          "found_anywhere": 25,
+          "recall": 0.8333333333333334,
+          "tokens_per_found": 90.92,
+          "missed": [
+            "f1",
+            "f7",
+            "f9",
+            "f10",
+            "f11"
+          ]
+        },
+        "prism_mcp_nolinks": {
+          "bytes": 37759,
+          "tokens": 12443,
+          "facts": 30,
+          "found": 25,
+          "found_anywhere": 25,
+          "recall": 0.8333333333333334,
+          "tokens_per_found": 497.72,
+          "missed": [
+            "f1",
+            "f7",
+            "f9",
+            "f10",
+            "f11"
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "gh-05",
+      "category": "github_repositories",
+      "batch_size": 5,
+      "captured_at": "2026-12-06T09:50:21Z",
+      "drifted_facts": [],
+      "pages_status_200": 5,
+      "prism": {
+        "replay_misses": [],
+        "deadline_reached": false,
+        "elapsed_ms": 148,
+        "scoring_mode": "lexical_fallback",
+        "results": 5,
+        "failed": 0,
+        "needs_browser": 0
+      },
+      "arms": {
+        "raw": {
+          "bytes": 1564231,
+          "tokens": 597736,
+          "facts": 10,
+          "found": 10,
+          "found_anywhere": 10,
+          "recall": 1.0,
+          "tokens_per_found": 59773.6,
+          "missed": []
+        },
+        "md_full": {
+          "bytes": 110130,
+          "tokens": 31581,
+          "facts": 10,
+          "found": 10,
+          "found_anywhere": 10,
+          "recall": 1.0,
+          "tokens_per_found": 3158.1,
+          "missed": []
+        },
+        "md": {
+          "bytes": 32648,
+          "tokens": 7226,
+          "facts": 10,
+          "found": 5,
+          "found_anywhere": 6,
+          "recall": 0.5,
+          "tokens_per_found": 1445.2,
+          "missed": [
+            "f1",
+            "f2",
+            "f3",
+            "f4",
+            "f7"
+          ]
+        },
+        "md5k": {
+          "bytes": 17897,
+          "tokens": 4030,
+          "facts": 10,
+          "found": 3,
+          "found_anywhere": 3,
+          "recall": 0.3,
+          "tokens_per_found": 1343.3333333333333,
+          "missed": [
+            "f1",
+            "f2",
+            "f3",
+            "f4",
+            "f5",
+            "f7",
+            "f9"
+          ]
+        },
+        "prism_mcp": {
+          "bytes": 13052,
+          "tokens": 4006,
+          "facts": 10,
+          "found": 10,
+          "found_anywhere": 10,
+          "recall": 1.0,
+          "tokens_per_found": 400.6,
+          "missed": []
+        },
+        "prism_table": {
+          "bytes": 2117,
+          "tokens": 632,
+          "facts": 10,
+          "found": 8,
+          "found_anywhere": 8,
+          "recall": 0.8,
+          "tokens_per_found": 79.0,
+          "missed": [
+            "f4",
+            "f8"
+          ]
+        },
+        "prism_mcp_nolinks": {
+          "bytes": 10452,
+          "tokens": 3288,
+          "facts": 10,
+          "found": 10,
+          "found_anywhere": 10,
+          "recall": 1.0,
+          "tokens_per_found": 328.8,
+          "missed": []
+        }
+      }
+    },
+    {
+      "task_id": "gh-15",
+      "category": "github_repositories",
+      "batch_size": 15,
+      "captured_at": "2026-12-06T09:50:34Z",
+      "drifted_facts": [],
+      "pages_status_200": 15,
+      "prism": {
+        "replay_misses": [],
+        "deadline_reached": false,
+        "elapsed_ms": 402,
+        "scoring_mode": "lexical_fallback",
+        "results": 15,
+        "failed": 4,
+        "needs_browser": 0
+      },
+      "arms": {
+        "raw": {
+          "bytes": 6121271,
+          "tokens": 2351418,
+          "facts": 30,
+          "found": 30,
+          "found_anywhere": 30,
+          "recall": 1.0,
+          "tokens_per_found": 78380.6,
+          "missed": []
+        },
+        "md_full": {
+          "bytes": 423982,
+          "tokens": 121428,
+          "facts": 30,
+          "found": 30,
+          "found_anywhere": 30,
+          "recall": 1.0,
+          "tokens_per_found": 4047.6,
+          "missed": []
+        },
+        "md": {
+          "bytes": 136369,
+          "tokens": 32499,
+          "facts": 30,
+          "found": 15,
+          "found_anywhere": 22,
+          "recall": 0.5,
+          "tokens_per_found": 2166.6,
+          "missed": [
+            "f1",
+            "f4",
+            "f5",
+            "f6",
+            "f8",
+            "f14",
+            "f16",
+            "f18",
+            "f19",
+            "f20",
+            "f22",
+            "f23",
+            "f25",
+            "f27",
+            "f29"
+          ]
+        },
+        "md5k": {
+          "bytes": 50262,
+          "tokens": 11866,
+          "facts": 30,
+          "found": 13,
+          "found_anywhere": 22,
+          "recall": 0.43333333333333335,
+          "tokens_per_found": 912.7692307692307,
+          "missed": [
+            "f1",
+            "f4",
+            "f5",
+            "f6",
+            "f8",
+            "f9",
+            "f11",
+            "f14",
+            "f16",
+            "f18",
+            "f19",
+            "f20",
+            "f22",
+            "f23",
+            "f25",
+            "f27",
+            "f29"
+          ]
+        },
+        "prism_mcp": {
+          "bytes": 31777,
+          "tokens": 9753,
+          "facts": 30,
+          "found": 26,
+          "found_anywhere": 26,
+          "recall": 0.8666666666666667,
+          "tokens_per_found": 375.11538461538464,
+          "missed": [
+            "f10",
+            "f12",
+            "f18",
+            "f26"
+          ]
+        },
+        "prism_table": {
+          "bytes": 5308,
+          "tokens": 1520,
+          "facts": 30,
+          "found": 19,
+          "found_anywhere": 19,
+          "recall": 0.6333333333333333,
+          "tokens_per_found": 80.0,
+          "missed": [
+            "f4",
+            "f6",
+            "f8",
+            "f10",
+            "f12",
+            "f16",
+            "f18",
+            "f24",
+            "f26",
+            "f28",
+            "f30"
+          ]
+        },
+        "prism_mcp_nolinks": {
+          "bytes": 25972,
+          "tokens": 8171,
+          "facts": 30,
+          "found": 26,
+          "found_anywhere": 26,
+          "recall": 0.8666666666666667,
+          "tokens_per_found": 314.2692307692308,
+          "missed": [
+            "f10",
+            "f12",
+            "f18",
+            "f26"
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "gh-30",
+      "category": "github_repositories",
+      "batch_size": 30,
+      "captured_at": "2026-12-06T09:51:09Z",
+      "drifted_facts": [],
+      "pages_status_200": 30,
+      "prism": {
+        "replay_misses": [],
+        "deadline_reached": false,
+        "elapsed_ms": 1100,
+        "scoring_mode": "lexical_fallback",
+        "results": 30,
+        "failed": 4,
+        "needs_browser": 0
+      },
+      "arms": {
+        "raw": {
+          "bytes": 11294155,
+          "tokens": 4364695,
+          "facts": 60,
+          "found": 60,
+          "found_anywhere": 60,
+          "recall": 1.0,
+          "tokens_per_found": 72744.91666666667,
+          "missed": []
+        },
+        "md_full": {
+          "bytes": 835169,
+          "tokens": 257884,
+          "facts": 60,
+          "found": 59,
+          "found_anywhere": 59,
+          "recall": 0.9833333333333333,
+          "tokens_per_found": 4370.9152542372885,
+          "missed": [
+            "f16"
+          ]
+        },
+        "md": {
+          "bytes": 159744,
+          "tokens": 37699,
+          "facts": 60,
+          "found": 20,
+          "found_anywhere": 37,
+          "recall": 0.3333333333333333,
+          "tokens_per_found": 1884.95,
+          "missed": [
+            "f2",
+            "f3",
+            "f4",
+            "f5",
+            "f6",
+            "f9",
+            "f10",
+            "f12",
+            "f14",
+            "f16",
+            "f17",
+            "f18",
+            "f19",
+            "f20",
+            "f21",
+            "f22",
+            "f24",
+            "f25",
+            "f26",
+            "f28",
+            "f30",
+            "f33",
+            "f34",
+            "f35",
+            "f36",
+            "f37",
+            "f38",
+            "f39",
+            "f42",
+            "f43",
+            "f47",
+            "f48",
+            "f50",
+            "f51",
+            "f52",
+            "f55",
+            "f56",
+            "f57",
+            "f59",
+            "f60"
+          ]
+        },
+        "md5k": {
+          "bytes": 106144,
+          "tokens": 24255,
+          "facts": 60,
+          "found": 14,
+          "found_anywhere": 37,
+          "recall": 0.23333333333333334,
+          "tokens_per_found": 1732.5,
+          "missed": [
+            "f1",
+            "f2",
+            "f3",
+            "f4",
+            "f5",
+            "f6",
+            "f9",
+            "f10",
+            "f11",
+            "f12",
+            "f14",
+            "f15",
+            "f16",
+            "f17",
+            "f18",
+            "f19",
+            "f20",
+            "f21",
+            "f22",
+            "f23",
+            "f24",
+            "f25",
+            "f26",
+            "f28",
+            "f29",
+            "f30",
+            "f31",
+            "f33",
+            "f34",
+            "f35",
+            "f36",
+            "f37",
+            "f38",
+            "f39",
+            "f42",
+            "f43",
+            "f47",
+            "f48",
+            "f50",
+            "f51",
+            "f52",
+            "f55",
+            "f56",
+            "f57",
+            "f59",
+            "f60"
+          ]
+        },
+        "prism_mcp": {
+          "bytes": 65000,
+          "tokens": 19854,
+          "facts": 60,
+          "found": 56,
+          "found_anywhere": 56,
+          "recall": 0.9333333333333333,
+          "tokens_per_found": 354.5357142857143,
+          "missed": [
+            "f26",
+            "f52",
+            "f54",
+            "f60"
+          ]
+        },
+        "prism_table": {
+          "bytes": 10889,
+          "tokens": 3060,
+          "facts": 60,
+          "found": 41,
+          "found_anywhere": 41,
+          "recall": 0.6833333333333333,
+          "tokens_per_found": 74.63414634146342,
+          "missed": [
+            "f4",
+            "f6",
+            "f12",
+            "f14",
+            "f16",
+            "f20",
+            "f24",
+            "f26",
+            "f30",
+            "f32",
+            "f36",
+            "f38",
+            "f48",
+            "f50",
+            "f52",
+            "f54",
+            "f56",
+            "f58",
+            "f60"
+          ]
+        },
+        "prism_mcp_nolinks": {
+          "bytes": 51048,
+          "tokens": 15923,
+          "facts": 60,
+          "found": 56,
+          "found_anywhere": 56,
+          "recall": 0.9333333333333333,
+          "tokens_per_found": 284.3392857142857,
+          "missed": [
+            "f26",
+            "f52",
+            "f54",
+            "f60"
+          ]
+        }
+      }
+    }
+  ]
+}

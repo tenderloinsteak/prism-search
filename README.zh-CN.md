@@ -88,64 +88,68 @@ uvx --from prism-search prism-verify \
 
 ## 带截止时间过滤的实时搜索（`prism-search`）
 
-查询：`서울 크리스마스 마켓 운영 기간`（首尔圣诞市集的开放时间），于 2026 年 12 月 4 日（KST）运行。
+查询：`Christmas markets in New York dates`，于 2026 年 12 月 6 日（EST）运行。
 
-**普通关键词搜索**返回链接。下面按顺序列出 Naver 的前 8 条：
+**普通关键词搜索**返回链接。下面按顺序列出针对匿名美国请求的 Bing 前 8 条结果，抓取时间为 Prism 运行前一分钟：
 
 ```text
-2026 광화문 마켓 | 광화문광장 크리스마스 마켓 ·겨울 축제          korean.visitseoul.net
-서울 크리스마스 마켓 2026, 공지 전 광화문 마켓 ·… 2025년 기간…    yugacrew.com
-2026 롯데타운 크리스마스 마켓 ｜잠실 크리스마스 명소…              blog.naver.com
-2026 연말 데이트 필수 코스! 서울 · 경기부터 전국 크리스마스 마켓…   cafe.naver.com   (仅 JavaScript)
-서울 크리스마스 광화문 마켓 2026 세 시즌 운영 일정…                cafe.naver.com   (仅 JavaScript)
-서울 크리스마스 마켓 광화문 마켓 일정과 운영 시간                  cafe.naver.com   (仅 JavaScript)
-서울 크리스마스 마켓 2026.. 잠실·광화문·신세계 기간 과 예약 총정리   blog.naver.com
-2026 서울 크리스마스 마켓 트리 명소 추천 더현대 잠실 광화문…        blog.naver.com
+NYC Christmas Markets 2026-2027: Bryant Park & Dates              wonderfulwanderings.com
+Christmas & Holiday Markets in New York 2026: Dates & Hours       bestchristmasmarketsusa.com
+NYC Holiday Markets 2026: Dates, Hours, Which to Pick             newyorkexplained.com
+New York Christmas: 2026 NYC Holiday Season Guide                 mychristmasinnewyork.com
+Christmas markets in New York: where to go in 2026                winterfestivalnewyork.com
+NYC Christmas Markets 2026: Dates for Every Market                museenyc.com
+NYC Holiday Market Calendar 2026: Dates & Hours                   newyork.christmas
+Christmas Markets in New York City - Free Tours by Foot           freetoursbyfoot.com
 ```
 
-智能体仍然需要逐个打开链接、寻找日期，并猜测页面是否仍然有效。
+每个标题都写着 2026，但标题不等于日期。智能体仍然需要逐个打开链接、找到日期，并判断这些日期现在是否适用。
 
 **Prism Search** 返回它已经读过的页面，并附上在每个页面中找到的日期：
 
 ```text
-$ prism-search "서울 크리스마스 마켓 운영 기간" --region kr --live --must-be-active
-satisfied · 9 results kept (target 8) · 7.0 s · lexical scoring
+$ prism-search "Christmas markets in New York dates" --region us --live --must-be-active
+satisfied · 8 results kept (target 8) · 5.3 s · lexical scoring
 
-[1] 서울 크리스마스 마켓 가볼 만한 곳 4곳, 2026 일정·운영시간 정리
-    https://2beginning.com/entry/…
-    active, until 2027-01-31 · via ddg_reserve
-    서울 크리스마스 마켓 가볼 만한 곳을 2026년 일정으로 정리했습니다. 광화문 마켓(12.11~1.10), 잠실 롯데타운…
+[1] Christmas & Holiday Markets in New York 2026: Dates & Hours
+    https://bestchristmasmarketsusa.com/states/new-york/
+    active, until 2027-01-04 (page also says: closed) · via bing_web
+    Christmas & Holiday Markets in New York 2026 45 Christmas and holiday markets in New York, 41 with 2026 dates confirmed by the organizer. Most searched: Union Square Christmas Mar…
 
-[5] 2026 서울 크리스마스 마켓 일정 총정리 (광화문·잠실·더현대)
-    https://m.blog.naver.com/…
-    active, until 2027-01-03 · via ddg_reserve
-    …2026 롯데타운 크리스마스 마켓 기간 : 2026년 11월 19일(목) ~ 2027년 1월 3일(일) 장소 : 잠실 롯데월드타워…
+[5] NYC Holiday Markets 2026: Dates, Hours, Which to Pick
+    https://www.newyorkexplained.com/guides/nyc-holiday-markets/
+    active, until 2027-01-03 (page also says: closed) · via bing_web
+    Where the prices and rules above come from. Check them yourself: - Bryant Park: Bank of America Winter Village — 2026 dates and hours - Grand Central Terminal: Holiday Fair — 2026…
 
-[8] '옥토버페스트 서울', 연말 크리스마스 마켓 운영
-    https://www.betanews.net/article/view/beta202612030067
-    active, until 2026-12-25 · via bing_news_rss
-    …11월 28일부터 12월 25일까지 매주 주말(토·일)과 12월 24일·25일 서울 마포구 문화비축기지 입구에서…
-(6 more)
+[7] The best holiday markets in NYC to find the perfect gift
+    https://www.timeout.com/newyork/shopping/holiday-markets-in-new-york-city
+    active, until 2027-01-02 (page also says: closed) · via bing_web
+    3. Address: Broadway from 32nd to 36th Streets in Herald Square Dates: Main market opens December 3, 2026 through January 2, 2027. Hours are Monday through Saturday, 11am to 8pm; …
+(5 more)
 
-sources: 5 answered, no answer from bing_web (UPSTREAM_BROKEN)
-handles: fr_1eb7211b (search) · ev_1672e01c (evidence)
-read: prism-search inspect ev_1672e01c --view passages
+sources: 3 answered, 1 stopped at the time limit
+handles: fr_27e093e2 (search) · ev_b2be66bd (evidence)
+read: prism-search inspect ev_b2be66bd --view passages
 ```
 
-同一次运行也记录了被排除的页面。`prism-search inspect ev_1672e01c` 的输出如下：
+这次运行也记录了它排除了哪些页面。`prism-search inspect ev_b2be66bd` 的输出如下：
 
 ```text
-filtered: 3 expired, 0 duplicates, 0 login walls, 19 JavaScript-only
+filtered: 2 expired, 0 duplicates, 2 login walls, 2 JavaScript-only
 ```
 
-这 19 个仅 JavaScript 页面包括 10 个 Google 新闻跳转、6 篇 MSN 文章和上面 3 个 Naver Cafe 帖子。另外 6 个页面没有能证明市集当前开放的日期。Prism Search 也会出错，所以它的每个判断都可以查看。在这次运行中，3 个“已过期”页面中有 1 个是首尔观光财团的官方页面，因为正文含有“조기마감”（可能提前结束）一词而被排除。结束用语规则现已修正，同一页面现在会保留为 `upcoming, until 2027-01-10 (page also says: 조기마감)`。参见[已知限制](#已知限制)。
+对于一个涵盖多个市集的页面，`until` 是 Prism 在该页面上找到的最晚日期，而不是某一个市集的结束日期。`(page also says: closed)` 表示页面上某处出现了表示关闭的词。在 Time Out 上，它来自“closed for Thanksgiving”，而不是来自一个已关闭的市集。
+
+Prism Search 也会出错，所以它的每个判断都可以查看。`prism-search inspect ev_b2be66bd --view expired` 会列出它丢弃的两个页面。其中一个是 2012 年的 Hacker News 帖子。另一个是 Bing 的第 4 条结果，即“2026 NYC Holiday Season Guide”。它把联合广场市集的日期写成“November 12 through December 24”，没有年份，而页面元数据表明它发布于 2024 年。因此，Prism 把这个日期范围理解为 2024 年，并将该页面标记为已过期。补全年份的规则现已修正：标题或 URL 中更新的年份优先，同一页面现在会保留为 `active, until 2026-12-24`。保留页面中的第 8 条结果是一篇关于洛克菲勒中心圣诞树点灯的新闻文章，而不是市集。参见[已知限制](#已知限制)。
+
+区域包也会搜索韩语和日语来源。[韩语 README](README.ko.md#마감-필터링-라이브-검색-prism-search) 展示了针对首尔圣诞市集、对照 Naver 结果的相同检查。
 
 ## CLI 与本地证据
 
 ```sh
 uvx prism-search doctor
 uvx prism-search "Python 3.14 what's new" --fast
-uvx prism-search "free exhibitions in Seoul this month" --region kr --live --must-be-active
+uvx prism-search "free exhibitions in New York this month" --region us --live --must-be-active
 ```
 
 `--fast` 将搜索时间预算设为 5 秒。在终端中输出文本，通过管道传递时输出 JSON。每次搜索都会输出两个句柄：`fr_…` 用于扩展同一个搜索，`ev_…` 用于离线读取已保存的证据。
@@ -153,9 +157,9 @@ uvx prism-search "free exhibitions in Seoul this month" --region kr --live --mus
 运行下面的命令时，请换成你自己的搜索结果中显示的句柄。
 
 ```sh
-uvx prism-search expand fr_1eb7211b                       # 用新措辞、链接和其他语言扩展
-uvx prism-search inspect ev_1672e01c --view passages      # 读取保留的结果（无需联网）
-uvx prism-search inspect ev_1672e01c --view expired       # 查看被排除的结果及原因
+uvx prism-search expand fr_27e093e2                       # 用新措辞、链接和其他语言扩展
+uvx prism-search inspect ev_b2be66bd --view passages      # 读取保留的结果（无需联网）
+uvx prism-search inspect ev_b2be66bd --view expired       # 查看被排除的结果及原因
 ```
 
 ## 在 Python 中使用
@@ -212,7 +216,7 @@ for item in table["results"]:
 
 ## 已知限制
 
-- **根据截止日期和明确的结束说明判断。** “Registration is closed”等明确的句子可作为结束证据。“closed”“ended”“조기마감”等单独出现时只作为提示。含义不明确的日期会保留为日期提及。可用 `inspect <ev_…> --view expired` 查看排除记录。
+- **根据截止日期和明确的结束说明判断。** “Registration is closed”等明确的句子可作为结束证据。“closed”“ended”“조기마감”等单独出现时只作为提示。含义不明确的日期会保留为日期提及。没有年份的日期范围会按页面的发布日期补全年份；如果标题或 URL 写有更新的年份（最多到下一年），则使用该年份。为新一季改写、发布日期元数据未更新且标题和 URL 中都没有年份的页面，仍可能被判为已过期。可用 `inspect <ev_…> --view expired` 查看排除记录。
 - **结果会变化。** 来源会限流、调整顺序或删除页面。上面的数字只代表一天的测量。
 - **JavaScript 渲染为可选项（`--render auto`）。** 默认仅报告需要 JS 的页面和登录墙 URL；启用 `--render auto` 后会调用本机 Chrome / Chromium / Edge / Brave 或 `prism-search[browser]`（Playwright）渲染 SPA，但不会绕过验证码或登录墙。
 - **`--fast` 是搜索预算，不是严格的运行时间上限。** 在默认词法模式下接近 5 秒，可选的神经网络模式会增加 CPU 时间。

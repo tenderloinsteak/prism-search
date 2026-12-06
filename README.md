@@ -88,64 +88,68 @@ uvx --from prism-search prism-verify \
 
 ## Live-window date filtering (`prism-search`)
 
-Query: `서울 크리스마스 마켓 운영 기간` ("Seoul Christmas market dates"), run on 4 December 2026 (KST).
+Query: `Christmas markets in New York dates`, run on 6 December 2026 (EST).
 
-**A plain keyword search** returns links. Naver's top 8, in order:
+**A plain keyword search** returns links. Bing's top 8 for an anonymous US request, in order, fetched one minute before the Prism run:
 
 ```text
-2026 광화문 마켓 | 광화문광장 크리스마스 마켓 ·겨울 축제          korean.visitseoul.net
-서울 크리스마스 마켓 2026, 공지 전 광화문 마켓 ·… 2025년 기간…    yugacrew.com
-2026 롯데타운 크리스마스 마켓 ｜잠실 크리스마스 명소…              blog.naver.com
-2026 연말 데이트 필수 코스! 서울 · 경기부터 전국 크리스마스 마켓…   cafe.naver.com   (JavaScript only)
-서울 크리스마스 광화문 마켓 2026 세 시즌 운영 일정…                cafe.naver.com   (JavaScript only)
-서울 크리스마스 마켓 광화문 마켓 일정과 운영 시간                  cafe.naver.com   (JavaScript only)
-서울 크리스마스 마켓 2026.. 잠실·광화문·신세계 기간 과 예약 총정리   blog.naver.com
-2026 서울 크리스마스 마켓 트리 명소 추천 더현대 잠실 광화문…        blog.naver.com
+NYC Christmas Markets 2026-2027: Bryant Park & Dates              wonderfulwanderings.com
+Christmas & Holiday Markets in New York 2026: Dates & Hours       bestchristmasmarketsusa.com
+NYC Holiday Markets 2026: Dates, Hours, Which to Pick             newyorkexplained.com
+New York Christmas: 2026 NYC Holiday Season Guide                 mychristmasinnewyork.com
+Christmas markets in New York: where to go in 2026                winterfestivalnewyork.com
+NYC Christmas Markets 2026: Dates for Every Market                museenyc.com
+NYC Holiday Market Calendar 2026: Dates & Hours                   newyork.christmas
+Christmas Markets in New York City - Free Tours by Foot           freetoursbyfoot.com
 ```
 
-Your agent still has to open each link, find a date, and guess whether the page is current.
+Every title names 2026, but a title is not a date. Your agent still has to open each link, find the dates, and decide whether they apply now.
 
 **Prism Search** returns pages it has read, each with the date it found:
 
 ```text
-$ prism-search "서울 크리스마스 마켓 운영 기간" --region kr --live --must-be-active
-satisfied · 9 results kept (target 8) · 7.0 s · lexical scoring
+$ prism-search "Christmas markets in New York dates" --region us --live --must-be-active
+satisfied · 8 results kept (target 8) · 5.3 s · lexical scoring
 
-[1] 서울 크리스마스 마켓 가볼 만한 곳 4곳, 2026 일정·운영시간 정리
-    https://2beginning.com/entry/…
-    active, until 2027-01-31 · via ddg_reserve
-    서울 크리스마스 마켓 가볼 만한 곳을 2026년 일정으로 정리했습니다. 광화문 마켓(12.11~1.10), 잠실 롯데타운…
+[1] Christmas & Holiday Markets in New York 2026: Dates & Hours
+    https://bestchristmasmarketsusa.com/states/new-york/
+    active, until 2027-01-04 (page also says: closed) · via bing_web
+    Christmas & Holiday Markets in New York 2026 45 Christmas and holiday markets in New York, 41 with 2026 dates confirmed by the organizer. Most searched: Union Square Christmas Mar…
 
-[5] 2026 서울 크리스마스 마켓 일정 총정리 (광화문·잠실·더현대)
-    https://m.blog.naver.com/…
-    active, until 2027-01-03 · via ddg_reserve
-    …2026 롯데타운 크리스마스 마켓 기간 : 2026년 11월 19일(목) ~ 2027년 1월 3일(일) 장소 : 잠실 롯데월드타워…
+[5] NYC Holiday Markets 2026: Dates, Hours, Which to Pick
+    https://www.newyorkexplained.com/guides/nyc-holiday-markets/
+    active, until 2027-01-03 (page also says: closed) · via bing_web
+    Where the prices and rules above come from. Check them yourself: - Bryant Park: Bank of America Winter Village — 2026 dates and hours - Grand Central Terminal: Holiday Fair — 2026…
 
-[8] '옥토버페스트 서울', 연말 크리스마스 마켓 운영
-    https://www.betanews.net/article/view/beta202612030067
-    active, until 2026-12-25 · via bing_news_rss
-    …11월 28일부터 12월 25일까지 매주 주말(토·일)과 12월 24일·25일 서울 마포구 문화비축기지 입구에서…
-(6 more)
+[7] The best holiday markets in NYC to find the perfect gift
+    https://www.timeout.com/newyork/shopping/holiday-markets-in-new-york-city
+    active, until 2027-01-02 (page also says: closed) · via bing_web
+    3. Address: Broadway from 32nd to 36th Streets in Herald Square Dates: Main market opens December 3, 2026 through January 2, 2027. Hours are Monday through Saturday, 11am to 8pm; …
+(5 more)
 
-sources: 5 answered, no answer from bing_web (UPSTREAM_BROKEN)
-handles: fr_1eb7211b (search) · ev_1672e01c (evidence)
-read: prism-search inspect ev_1672e01c --view passages
+sources: 3 answered, 1 stopped at the time limit
+handles: fr_27e093e2 (search) · ev_b2be66bd (evidence)
+read: prism-search inspect ev_b2be66bd --view passages
 ```
 
-The run also recorded what it left out. `prism-search inspect ev_1672e01c` printed:
+The run also recorded what it left out. `prism-search inspect ev_b2be66bd` printed:
 
 ```text
-filtered: 3 expired, 0 duplicates, 0 login walls, 19 JavaScript-only
+filtered: 2 expired, 0 duplicates, 2 login walls, 2 JavaScript-only
 ```
 
-The 19 JavaScript-only pages were 10 Google News redirects, 6 MSN articles and the 3 Naver Cafe posts above. Six more pages had no date proving the market was open. Prism Search can be wrong, so it keeps its decisions inspectable: in that run, one of the 3 "expired" pages was the official Seoul tourism page, dropped because it contains the word 조기마감 ("may close early"). The closure rules are now fixed, and the same page is kept as `upcoming, until 2027-01-10 (page also says: 조기마감)`. See [Known limits](#known-limits).
+For a page that covers many markets, `until` is the latest date Prism found on the page, not the end date of one market. `(page also says: closed)` marks a closure word somewhere on the page. On Time Out it came from "closed for Thanksgiving", not from a closed market.
+
+Prism Search can be wrong, so it keeps its decisions inspectable. `prism-search inspect ev_b2be66bd --view expired` lists the two pages it dropped. One is a 2012 Hacker News thread. The other is Bing's fourth result, the "2026 NYC Holiday Season Guide". It gives the Union Square market dates as "November 12 through December 24" with no year, and its page metadata says it was published in 2024. Prism therefore read the range as 2024 and marked the page expired. The year rule is now fixed: a newer year in the title or URL takes precedence, and the same page is kept as `active, until 2026-12-24`. Result 8 of the kept pages was a news article about the Rockefeller Center tree lighting, not a market. See [Known limits](#known-limits).
+
+Region packs also search Korean and Japanese sources. The [Korean README](README.ko.md#마감-필터링-라이브-검색-prism-search) shows the same check for Seoul Christmas markets against Naver's results.
 
 ## CLI and retained evidence
 
 ```sh
 uvx prism-search doctor
 uvx prism-search "Python 3.14 what's new" --fast
-uvx prism-search "free exhibitions in Seoul this month" --region kr --live --must-be-active
+uvx prism-search "free exhibitions in New York this month" --region us --live --must-be-active
 ```
 
 `--fast` sets a 5-second search budget. Output is plain text in a terminal and JSON when piped. Every search prints two handles: `fr_…` to widen the same search and `ev_…` to read the stored evidence offline.
@@ -153,9 +157,9 @@ uvx prism-search "free exhibitions in Seoul this month" --region kr --live --mus
 Expand or inspect using the handles printed by your own search.
 
 ```sh
-uvx prism-search expand fr_1eb7211b                       # try new wording, links and languages
-uvx prism-search inspect ev_1672e01c --view passages      # read what was kept, no network
-uvx prism-search inspect ev_1672e01c --view expired       # see what was dropped and why
+uvx prism-search expand fr_27e093e2                       # try new wording, links and languages
+uvx prism-search inspect ev_b2be66bd --view passages      # read what was kept, no network
+uvx prism-search inspect ev_b2be66bd --view expired       # see what was dropped and why
 ```
 
 ## Use it from Python
@@ -212,7 +216,7 @@ For comparison, the first eight pages fetched before Prism's filters (raw Ring 0
 
 ## Known limits
 
-- **Closure checks use dates and explicit statements.** Phrases such as "Registration is closed" can establish closure. Isolated words such as "closed", "ended" and 조기마감 appear as hints. An unlabelled date is kept as a date mention. Check `inspect <ev_…> --view expired` to review exclusions.
+- **Closure checks use dates and explicit statements.** Phrases such as "Registration is closed" can establish closure. Isolated words such as "closed", "ended" and 조기마감 appear as hints. An unlabelled date is kept as a date mention. A date range without a year takes its year from the page's published date, unless the title or URL names a newer year (up to next year). A page rewritten for a new season with old metadata and no year in its title or URL can still be marked expired. Check `inspect <ev_…> --view expired` to review exclusions.
 - **Results change.** Sources rate-limit, reorder and remove pages. The numbers above describe one day.
 - **JavaScript rendering is optional (`--render auto`).** Without `--render auto`, Prism reports JavaScript-only pages and login walls with their URLs. With `--render auto`, Prism falls back to your local Chrome/Chromium/Edge/Brave or `prism-search[browser]` (Playwright); anti-bot CAPTCHAs and login walls are never bypassed.
 - **`--fast` is a search budget, not a hard wall clock.** With the default lexical scorer it stays close to 5 seconds. The optional neural scorer adds CPU time.

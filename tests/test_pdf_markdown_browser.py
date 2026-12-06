@@ -236,6 +236,28 @@ result = verify(["https://example.com"])</code></pre>
         assert loaded.content_markdown == md
 
 
+def test_structured_markdown_converts_blockquotes_on_a_page_with_code() -> None:
+    # A code block makes the extractor use the structural converter, which reaches the quote.
+    html = """<!doctype html><html><head><title>Formatter</title></head><body><main>
+      <h1>Formatter</h1>
+      <blockquote><p>Read the <a href="/docs">docs</a> first.</p>
+        <blockquote><p>Nested note.</p></blockquote></blockquote>
+      <pre><code class="language-sh">pip install formatter</code></pre>
+    </main></body></html>"""
+    doc = parse_html_to_document(
+        url="https://example.org/formatter",
+        final_url="https://example.org/formatter",
+        html=html,
+        region=load_region_pack("us"),
+        today=dt.date(2026, 12, 6),
+    )
+    md = doc.content_markdown
+    assert "> Read the [docs](https://example.org/docs) first." in md
+    assert "> > Nested note." in md
+    assert "```sh" in md
+    assert "Nested note." in doc.content_text
+
+
 def _patch_offline_fetch(monkeypatch: pytest.MonkeyPatch) -> None:
     from prism_search.pipelines import frontier
 

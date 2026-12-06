@@ -4,6 +4,10 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Fixed
+
+- A page whose main content held a `<blockquote>` failed with `UPSTREAM_BROKEN` ("Could not parse the fetched document") whenever the structural Markdown converter ran, for example on pages with code blocks. The converter called itself on the same element without end. It now converts the quote's children, and the page keeps its text and Markdown. On the verify cost benchmark this affected 8 of 30 GitHub repository pages and the ruff PyPI page.
+
 ## [0.3.0] — 2026-12-06
 
 ### Fixed

@@ -657,7 +657,8 @@ def _block_to_markdown(el, base_url: str, depth: int = 0) -> list[str]:
             items.extend(sublists)
         return ["\n".join(items)] if items else []
     if tag == "blockquote":
-        inner = _tree_to_markdown(el, base_url)
+        # Convert the children, not the element: _tree_to_markdown(el) would reach this branch again.
+        inner = _join_markdown_blocks(_children_to_markdown(el, base_url, depth))
         if not inner:
             return []
         return ["\n".join(f"> {line}" if line else ">" for line in inner.splitlines())]
@@ -689,6 +690,10 @@ def _block_to_markdown(el, base_url: str, depth: int = 0) -> list[str]:
     if not has_block_child:
         text = _clean_md_inline("".join(_inline_to_markdown(n, base_url) for n in _child_nodes(el)))
         return [text] if text else []
+    return _children_to_markdown(el, base_url, depth)
+
+
+def _children_to_markdown(el, base_url: str, depth: int) -> list[str]:
     blocks: list[str] = []
     if el.text and el.text.strip():
         blocks.append(_clean_md_inline(el.text))
@@ -699,10 +704,13 @@ def _block_to_markdown(el, base_url: str, depth: int = 0) -> list[str]:
     return blocks
 
 
-def _tree_to_markdown(root, base_url: str) -> str:
-    blocks = _block_to_markdown(root, base_url)
+def _join_markdown_blocks(blocks: list[str]) -> str:
     joined = "\n\n".join(b for b in blocks if b and b.strip())
     return re.sub(r"\n{3,}", "\n\n", joined).strip()
+
+
+def _tree_to_markdown(root, base_url: str) -> str:
+    return _join_markdown_blocks(_block_to_markdown(root, base_url))
 
 
 def _main_scopes(tree, url: str) -> list:

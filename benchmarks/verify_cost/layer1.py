@@ -319,7 +319,7 @@ def render_report(rows: list[dict[str, Any]], summary: dict[str, Any]) -> str:
         "These categories are API-backed: Prism enriches them from the same registry and GitHub APIs",
         "that supply the gold facts. The result is an upper bound for Prism, not a general result.",
         "`prism_mcp_nolinks` is a what-if arm: the MCP response without per-result link lists.",
-        "Prism v0.2.0 does not ship it.",
+        "It drops every link list; Prism 0.3.0 keeps three links per class.",
         "",
         "## All tasks",
         "",

@@ -33,28 +33,28 @@
       "median_token_ratio_vs_md5k": 1.0
     },
     "prism_mcp": {
-      "tokens": 58756,
-      "found": 134,
+      "tokens": 61462,
+      "found": 141,
       "facts": 150,
-      "recall": 0.8933333333333333,
-      "tokens_per_found": 438.4776119402985,
-      "median_token_ratio_vs_md5k": 0.9918547347408404
+      "recall": 0.94,
+      "tokens_per_found": 435.90070921985813,
+      "median_token_ratio_vs_md5k": 1.0234020617668769
     },
     "prism_table": {
-      "tokens": 9221,
-      "found": 110,
+      "tokens": 9611,
+      "found": 117,
       "facts": 150,
-      "recall": 0.7333333333333333,
-      "tokens_per_found": 83.82727272727273,
-      "median_token_ratio_vs_md5k": 0.15777643580964
+      "recall": 0.78,
+      "tokens_per_found": 82.14529914529915,
+      "median_token_ratio_vs_md5k": 0.15963370865678533
     },
     "prism_mcp_nolinks": {
-      "tokens": 49316,
-      "found": 134,
+      "tokens": 51735,
+      "found": 141,
       "facts": 150,
-      "recall": 0.8933333333333333,
-      "tokens_per_found": 368.02985074626866,
-      "median_token_ratio_vs_md5k": 0.8424027371529174
+      "recall": 0.94,
+      "tokens_per_found": 366.9148936170213,
+      "median_token_ratio_vs_md5k": 0.8595197593887565
     }
   },
   "tasks": [
@@ -70,7 +70,7 @@
           "GET https://registry.npmjs.org/react/latest"
         ],
         "deadline_reached": false,
-        "elapsed_ms": 159,
+        "elapsed_ms": 154,
         "scoring_mode": "lexical_fallback",
         "results": 4,
         "failed": 0,
@@ -135,36 +135,36 @@
         },
         "prism_mcp": {
           "bytes": 9745,
-          "tokens": 3031,
+          "tokens": 3033,
           "facts": 5,
           "found": 4,
           "found_anywhere": 4,
           "recall": 0.8,
-          "tokens_per_found": 757.75,
+          "tokens_per_found": 758.25,
           "missed": [
             "f3"
           ]
         },
         "prism_table": {
           "bytes": 1493,
-          "tokens": 466,
+          "tokens": 468,
           "facts": 5,
           "found": 4,
           "found_anywhere": 4,
           "recall": 0.8,
-          "tokens_per_found": 116.5,
+          "tokens_per_found": 117.0,
           "missed": [
             "f3"
           ]
         },
         "prism_mcp_nolinks": {
           "bytes": 8187,
-          "tokens": 2600,
+          "tokens": 2602,
           "facts": 5,
           "found": 4,
           "found_anywhere": 4,
           "recall": 0.8,
-          "tokens_per_found": 650.0,
+          "tokens_per_found": 650.5,
           "missed": [
             "f3"
           ]
@@ -179,11 +179,14 @@
       "drifted_facts": [],
       "pages_status_200": 10,
       "prism": {
-        "replay_misses": [],
+        "replay_misses": [
+          "GET https://pypi.org/pypi/pandas/3.1.2/json",
+          "GET https://pypi.org/pypi/numpy/2.5.5/json"
+        ],
         "deadline_reached": false,
-        "elapsed_ms": 834,
+        "elapsed_ms": 1041,
         "scoring_mode": "lexical_fallback",
-        "results": 13,
+        "results": 15,
         "failed": 2,
         "needs_browser": 10
       },
@@ -276,43 +279,34 @@
           ]
         },
         "prism_mcp": {
-          "bytes": 24435,
-          "tokens": 7940,
+          "bytes": 26698,
+          "tokens": 8713,
           "facts": 15,
-          "found": 13,
-          "found_anywhere": 14,
-          "recall": 0.8666666666666667,
-          "tokens_per_found": 610.7692307692307,
-          "missed": [
-            "f1",
-            "f2"
-          ]
+          "found": 15,
+          "found_anywhere": 15,
+          "recall": 1.0,
+          "tokens_per_found": 580.8666666666667,
+          "missed": []
         },
         "prism_table": {
-          "bytes": 3710,
-          "tokens": 1270,
+          "bytes": 3992,
+          "tokens": 1377,
           "facts": 15,
-          "found": 13,
-          "found_anywhere": 13,
-          "recall": 0.8666666666666667,
-          "tokens_per_found": 97.6923076923077,
-          "missed": [
-            "f1",
-            "f2"
-          ]
+          "found": 15,
+          "found_anywhere": 15,
+          "recall": 1.0,
+          "tokens_per_found": 91.8,
+          "missed": []
         },
         "prism_mcp_nolinks": {
-          "bytes": 20712,
-          "tokens": 6891,
+          "bytes": 22655,
+          "tokens": 7582,
           "facts": 15,
-          "found": 13,
-          "found_anywhere": 14,
-          "recall": 0.8666666666666667,
-          "tokens_per_found": 530.0769230769231,
-          "missed": [
-            "f1",
-            "f2"
-          ]
+          "found": 15,
+          "found_anywhere": 15,
+          "recall": 1.0,
+          "tokens_per_found": 505.46666666666664,
+          "missed": []
         }
       }
     },
@@ -324,11 +318,17 @@
       "drifted_facts": [],
       "pages_status_200": 22,
       "prism": {
-        "replay_misses": [],
+        "replay_misses": [
+          "GET https://pypi.org/pypi/SQLAlchemy/2.1.10/json",
+          "GET https://pypi.org/pypi/ruff/0.17.6/json",
+          "GET https://pypi.org/pypi/boto3/1.44.19/json",
+          "GET https://pypi.org/pypi/scipy/1.18.1/json",
+          "GET https://pypi.org/pypi/matplotlib/3.11.2/json"
+        ],
         "deadline_reached": false,
-        "elapsed_ms": 1041,
+        "elapsed_ms": 1089,
         "scoring_mode": "lexical_fallback",
-        "results": 25,
+        "results": 30,
         "failed": 6,
         "needs_browser": 19
       },
@@ -457,52 +457,34 @@
           ]
         },
         "prism_mcp": {
-          "bytes": 44080,
-          "tokens": 14172,
+          "bytes": 49775,
+          "tokens": 16103,
           "facts": 30,
-          "found": 25,
-          "found_anywhere": 25,
-          "recall": 0.8333333333333334,
-          "tokens_per_found": 566.88,
-          "missed": [
-            "f1",
-            "f7",
-            "f9",
-            "f10",
-            "f11"
-          ]
+          "found": 30,
+          "found_anywhere": 30,
+          "recall": 1.0,
+          "tokens_per_found": 536.7666666666667,
+          "missed": []
         },
         "prism_table": {
-          "bytes": 6510,
-          "tokens": 2273,
+          "bytes": 7253,
+          "tokens": 2554,
           "facts": 30,
-          "found": 25,
-          "found_anywhere": 25,
-          "recall": 0.8333333333333334,
-          "tokens_per_found": 90.92,
-          "missed": [
-            "f1",
-            "f7",
-            "f9",
-            "f10",
-            "f11"
-          ]
+          "found": 30,
+          "found_anywhere": 30,
+          "recall": 1.0,
+          "tokens_per_found": 85.13333333333334,
+          "missed": []
         },
         "prism_mcp_nolinks": {
-          "bytes": 37759,
-          "tokens": 12443,
+          "bytes": 42654,
+          "tokens": 14169,
           "facts": 30,
-          "found": 25,
-          "found_anywhere": 25,
-          "recall": 0.8333333333333334,
-          "tokens_per_found": 497.72,
-          "missed": [
-            "f1",
-            "f7",
-            "f9",
-            "f10",
-            "f11"
-          ]
+          "found": 30,
+          "found_anywhere": 30,
+          "recall": 1.0,
+          "tokens_per_found": 472.3,
+          "missed": []
         }
       }
     },
@@ -516,7 +498,7 @@
       "prism": {
         "replay_misses": [],
         "deadline_reached": false,
-        "elapsed_ms": 148,
+        "elapsed_ms": 151,
         "scoring_mode": "lexical_fallback",
         "results": 5,
         "failed": 0,
@@ -622,7 +604,7 @@
       "prism": {
         "replay_misses": [],
         "deadline_reached": false,
-        "elapsed_ms": 402,
+        "elapsed_ms": 467,
         "scoring_mode": "lexical_fallback",
         "results": 15,
         "failed": 4,
@@ -767,7 +749,7 @@
       "prism": {
         "replay_misses": [],
         "deadline_reached": false,
-        "elapsed_ms": 1100,
+        "elapsed_ms": 1089,
         "scoring_mode": "lexical_fallback",
         "results": 30,
         "failed": 4,

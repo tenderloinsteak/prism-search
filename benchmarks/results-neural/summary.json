@@ -1,0 +1,81 @@
+{
+  "single_shot": {
+    "active_yield_at_8": {
+      "numerator": 15,
+      "denominator": 72,
+      "percent": 20.83
+    },
+    "expired_leak": {
+      "numerator": 0,
+      "denominator": 15,
+      "percent": 0.0
+    },
+    "repost_collapse": {
+      "numerator": 0,
+      "denominator": 0,
+      "percent": null
+    },
+    "term_recall_at_5": {
+      "numerator": 9,
+      "denominator": 16,
+      "percent": 56.25
+    },
+    "errors": 0,
+    "nonempty": 29,
+    "returned_at_8": 145,
+    "fetched": 247,
+    "satisfied": 8,
+    "attempts": 762
+  },
+  "progressive": {
+    "active_yield_at_8": {
+      "numerator": 21,
+      "denominator": 72,
+      "percent": 29.17
+    },
+    "expired_leak": {
+      "numerator": 0,
+      "denominator": 21,
+      "percent": 0.0
+    },
+    "repost_collapse": {
+      "numerator": 0,
+      "denominator": 0,
+      "percent": null
+    },
+    "term_recall_at_5": {
+      "numerator": 9,
+      "denominator": 16,
+      "percent": 56.25
+    },
+    "errors": 0,
+    "nonempty": 34,
+    "returned_at_8": 195,
+    "fetched": 392,
+    "satisfied": 15,
+    "attempts": 1976
+  },
+  "raw_ring0": {
+    "active_yield_at_8": {
+      "numerator": 13,
+      "denominator": 72,
+      "percent": 18.06
+    },
+    "expired_leak": {
+      "numerator": 19,
+      "denominator": 46,
+      "percent": 41.3
+    },
+    "repost_collapse": {
+      "numerator": 0,
+      "denominator": 0,
+      "percent": null
+    },
+    "errors": 0,
+    "nonempty": 31,
+    "returned_at_8": 193,
+    "fetched": 247,
+    "satisfied": 8,
+    "attempts": 762
+  }
+}

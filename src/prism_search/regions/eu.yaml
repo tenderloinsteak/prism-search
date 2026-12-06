@@ -1,0 +1,49 @@
+code: eu
+name: Europe
+timezone: Europe/Berlin
+default_langs:
+  - en
+  - de
+  - fr
+date_order: DMY
+official_domain_suffixes:
+  - ".europa.eu"
+  - ".gov.uk"
+  - ".gouv.fr"
+  - ".bund.de"
+  - ".admin.ch"
+providers:
+  live_window:
+    - bing_news_rss
+    - bing_web
+    - gnews_rss
+    - hn_algolia
+  concept:
+    - wikipedia
+    - wikidata
+    - bing_web
+    - stackexchange
+    - openalex
+  versioned:
+    - package_registry
+    - github_search
+    - bing_web
+    - hn_algolia
+    - stackexchange
+  research:
+    - bing_web
+    - github_search
+    - openalex
+    - crossref
+    - pubmed
+    - arxiv
+    - hn_algolia
+    - wikipedia
+url_rewrites: []
+gnews_params:
+  hl: en-GB
+  gl: GB
+  ceid: "GB:en"
+bing_params:
+  setlang: en
+  cc: DE

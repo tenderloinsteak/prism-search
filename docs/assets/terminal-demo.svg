@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="288" viewBox="0 0 960 288" role="img" aria-labelledby="title desc">
+  <title id="title">Prism Verify terminal demo</title>
+  <desc id="desc">Abbreviated live output from 4 December 2026. Four URLs yielded 11 pages, including seven linked pages. 3,759 KB of HTML became a 4.5 KB table. codeium.com/pricing redirected to devin.ai/pricing.</desc>
+  <style>
+    text { font-family: ui-monospace, Menlo, Monaco, Consolas, monospace; font-size: 18px; }
+    .muted { fill: #aebdd2; }
+    .main { fill: #f3f6fb; }
+    .accent { fill: #82e0cc; }
+    .result { animation: appear .65s .35s both ease-out; }
+    @keyframes appear { from { opacity: .65; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .result { animation: none; } }
+  </style>
+  <rect x=".5" y=".5" width="959" height="287" rx="13" fill="#121a28" stroke="#34465e"/>
+  <path d="M1 46h958" stroke="#34465e"/>
+  <circle cx="28" cy="23" r="4" fill="#82e0cc"/>
+  <text x="44" y="29" class="main">prism-verify</text>
+  <text x="932" y="29" text-anchor="end" class="muted" style="font-size:14px">Live run · 4 Dec 2026</text>
+  <text x="28" y="81" class="main"><tspan class="accent">$</tspan> uvx --from prism-search prism-verify [4 URLs] --format table</text>
+  <g class="result">
+    <text x="28" y="125" class="main">Verified 11 page(s) (7 via 2-hop)</text>
+    <text x="28" y="154" class="accent">3759 KB HTML → 4.5 KB table</text>
+    <text x="28" y="185" class="muted">… table rows omitted …</text>
+    <path d="M28 204h904" stroke="#34465e"/>
+    <text x="28" y="234" class="main">Redirects (1)</text>
+    <text x="28" y="262" class="accent">https://codeium.com/pricing → https://devin.ai/pricing</text>
+  </g>
+</svg>

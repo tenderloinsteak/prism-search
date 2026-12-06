@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a reproducible CLI, MCP, search or verification problem.
+title: "[Bug] "
+body:
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Command or MCP call
+      description: Include the smallest public URL or query that reproduces the issue. Remove secrets and private URLs.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Observed and expected output
+      description: Include the relevant output lines, date and region if they affect the case.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Prism version, operating system and Python version
+      placeholder: "0.2.0, macOS arm64, Python 3.13"
+    validations:
+      required: true

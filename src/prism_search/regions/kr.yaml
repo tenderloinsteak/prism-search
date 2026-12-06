@@ -1,0 +1,61 @@
+code: kr
+name: South Korea
+timezone: Asia/Seoul
+default_langs:
+  - ko
+  - en
+date_order: YMD
+official_domain_suffixes:
+  - ".go.kr"
+  - ".or.kr"
+  - ".ac.kr"
+  - ".re.kr"
+providers:
+  live_window:
+    - naver_web
+    - naver_view
+    - bing_news_rss
+    - gnews_rss
+    - bing_web
+  concept:
+    - wikipedia
+    - wikidata
+    - bing_web
+    - naver_web
+    - stackexchange
+    - hn_algolia
+  versioned:
+    - package_registry
+    - github_search
+    - naver_web
+    - bing_web
+    - hn_algolia
+    - stackexchange
+  research:
+    - bing_web
+    - naver_web
+    - gnews_rss
+    - github_search
+    - hn_algolia
+    - openalex
+    - crossref
+    - pubmed
+    - arxiv
+    - wikipedia
+url_rewrites:
+  - match: "^https?://blog\\.naver\\.com/([^/?#]+)/([0-9]+)"
+    replace: "https://m.blog.naver.com/\\1/\\2"
+    reason: "Desktop Naver Blog renders inside PostView iframe; mobile URL serves readable HTML"
+  - match: "^https?://blog\\.naver\\.com/PostView\\.(?:naver|nhn)\\?(.+)"
+    replace: "https://m.blog.naver.com/PostView.naver?\\1"
+    reason: "Normalize PostView links to mobile HTML"
+  - match: "^https?://cafe\\.naver\\.com/([^/?#]+)/([0-9]+)"
+    replace: "https://m.cafe.naver.com/\\1/\\2"
+    reason: "Mobile Naver Cafe returns cleaner public preview HTML"
+gnews_params:
+  hl: ko
+  gl: KR
+  ceid: "KR:ko"
+bing_params:
+  setlang: ko
+  cc: KR

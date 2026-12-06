@@ -1,0 +1,24 @@
+name: Source or Region Pack
+description: Suggest a free public source or an improvement to regional routing.
+title: "[Source] "
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Public source URL
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: Region and language
+      placeholder: "kr / ko"
+    validations:
+      required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Use case and example query
+      description: Describe useful results and any known login requirements, rate limits or access limitations.
+    validations:
+      required: true

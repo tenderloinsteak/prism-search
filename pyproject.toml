@@ -1,0 +1,81 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "prism-search"
+version = "0.2.0"
+description = "Verify up to 50 URLs into a compact fact table, or give local agents free keyless web search."
+readme = "docs/PYPI.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Prism Search Contributors" }]
+keywords = ["mcp", "search", "semantic-search", "onnx", "fastembed", "ai-agent", "web-search"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "jsonschema>=4.20",
+    "courlan>=1.3",
+    "httpx[http2]>=0.27.0",
+    "trafilatura>=2.0.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=5.3.0",
+    "numpy>=1.26.0",
+    "pydantic>=2.9.0",
+    "pypdf>=7.0.0",
+    "pyyaml>=6.0.2",
+]
+
+[project.optional-dependencies]
+neural = [
+    "fastembed>=0.6.0",
+]
+browser = [
+    "playwright>=1.49.0",
+]
+dev = [
+    "mcp>=1.9.0",
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+prism-search = "prism_search.cli:main"
+prism-verify = "prism_search.cli:verify_main"
+
+[project.urls]
+Homepage = "https://github.com/tenderloinsteak/prism-search"
+Repository = "https://github.com/tenderloinsteak/prism-search"
+Issues = "https://github.com/tenderloinsteak/prism-search/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/prism_search"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src/prism_search", "/tests", "/benchmarks", "/docs",
+    "/.github/workflows", "/.gitignore", "/AGENTS.md", "/CHANGELOG.md", "/CONTRIBUTING.md", "/README*.md",
+    "/LICENSE", "/pyproject.toml", "/server.json", "/uv.lock",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]

@@ -1,0 +1,88 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  publish-pypi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: pypi
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - name: Verify release tag matches package and registry metadata
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          uv run --no-project python - <<'PY'
+          import json
+          import os
+          import re
+          import tomllib
+          from pathlib import Path
+
+          tag_ver = os.environ["TAG_NAME"].removeprefix("v")
+          pyproject_ver = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
+          init_text = Path("src/prism_search/__init__.py").read_text()
+          m = re.search(r'^__version__\s*=\s*"([^"]+)"', init_text, re.M)
+          assert m is not None, "__version__ not found"
+          init_ver = m.group(1)
+
+          server = json.loads(Path("server.json").read_text())
+          server_ver = server["version"]
+          pkg_ver = server["packages"][0]["version"]
+
+          pypi_doc = Path("docs/PYPI.md").read_text()
+          expected_mcp = f"<!-- mcp-name: {server['name']} -->"
+
+          assert tag_ver == pyproject_ver == init_ver == server_ver == pkg_ver, (
+              f"Version mismatch: tag={tag_ver}, pyproject={pyproject_ver}, "
+              f"__init__={init_ver}, server={server_ver}, pkg={pkg_ver}"
+          )
+          assert expected_mcp in pypi_doc, f"Missing {expected_mcp} in docs/PYPI.md"
+          print(f"Verified version {tag_ver} and MCP ownership line {expected_mcp}")
+          PY
+      - run: uv build
+      - name: Smoke test wheel, sdist, and MCP profiles
+        run: uv run --no-project python tests/smoke_distribution.py dist
+      - name: Publish distributions to PyPI via Trusted Publishing
+        run: uv publish --trusted-publishing always dist/*
+
+  github-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: publish-pypi
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv build
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG_NAME" dist/* \
+            --verify-tag \
+            --title "$TAG_NAME" \
+            --generate-notes

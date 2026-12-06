@@ -1,0 +1,51 @@
+code: jp
+name: Japan
+timezone: Asia/Tokyo
+default_langs:
+  - ja
+  - en
+date_order: YMD
+official_domain_suffixes:
+  - ".go.jp"
+  - ".lg.jp"
+  - ".ac.jp"
+  - ".or.jp"
+providers:
+  live_window:
+    - yahoo_jp_web
+    - bing_news_rss
+    - bing_web
+    - gnews_rss
+  concept:
+    - wikipedia
+    - wikidata
+    - yahoo_jp_web
+    - bing_web
+    - stackexchange
+    - hn_algolia
+  versioned:
+    - package_registry
+    - github_search
+    - yahoo_jp_web
+    - bing_web
+    - hn_algolia
+    - stackexchange
+  research:
+    - yahoo_jp_web
+    - bing_web
+    - gnews_rss
+    - github_search
+    - hn_algolia
+    - openalex
+    - crossref
+    - pubmed
+    - arxiv
+    - wikipedia
+url_rewrites: []
+gnews_params:
+  hl: ja
+  gl: JP
+  ceid: "JP:ja"
+bing_params:
+  setlang: ja
+  cc: JP

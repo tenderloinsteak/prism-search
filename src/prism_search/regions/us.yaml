@@ -1,0 +1,47 @@
+code: us
+name: United States
+timezone: America/New_York
+default_langs:
+  - en
+date_order: MDY
+official_domain_suffixes:
+  - ".gov"
+  - ".edu"
+  - ".mil"
+providers:
+  live_window:
+    - bing_news_rss
+    - bing_web
+    - gnews_rss
+    - hn_algolia
+  concept:
+    - wikipedia
+    - wikidata
+    - bing_web
+    - stackexchange
+    - hn_algolia
+    - openalex
+  versioned:
+    - package_registry
+    - github_search
+    - bing_web
+    - hn_algolia
+    - stackexchange
+  research:
+    - bing_web
+    - github_search
+    - hn_algolia
+    - openalex
+    - crossref
+    - pubmed
+    - arxiv
+    - stackexchange
+    - wikipedia
+url_rewrites: []
+gnews_params:
+  hl: en-US
+  gl: US
+  ceid: "US:en"
+bing_params:
+  setlang: en
+  cc: US

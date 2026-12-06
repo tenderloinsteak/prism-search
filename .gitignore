@@ -1,0 +1,26 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local caches / DB / models
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+.cache/
+
+# OS / Editor / Local Agent State
+.DS_Store
+.vscode/
+.idea/
+.env
+.env.*
+.commandcode/

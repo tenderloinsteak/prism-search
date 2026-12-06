@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" width="128" height="80" role="img" aria-labelledby="title">
+  <title id="title">Prism Search</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 64h47" stroke="#657b94" stroke-width="5"/>
+    <path d="M47 79 79 17l33 62Z" fill="#eaf3fb" stroke="#33465e" stroke-width="5"/>
+    <path d="m55 64 38-15" stroke="#607d9b" stroke-width="3"/>
+    <path d="m96 49 55-25" stroke="#a34c76" stroke-width="4"/>
+    <path d="m99 54 52-9" stroke="#ce702e" stroke-width="4"/>
+    <path d="m102 60 49 6" stroke="#388479" stroke-width="4"/>
+    <path d="m106 66 45 21" stroke="#526baf" stroke-width="4"/>
+  </g>
+</svg>

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "prism-search"
-version = "0.2.0"
+version = "0.3.0"
 description = "Verify up to 50 URLs into a compact fact table, or give local agents free keyless web search."
 readme = "docs/PYPI.md"
 license = "MIT"

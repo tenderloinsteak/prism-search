@@ -4,17 +4,20 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-12-06
+
 ### Fixed
 
 - A date range without a year no longer takes its year from an old publication date when the page title or URL names a newer year (up to next year). A "2026 NYC Holiday Season Guide" published in 2024 listed "November 12 through December 24"; Prism read it as 2024 and dropped the page as expired. It now reads 2026.
+- `verify_urls` now reports the latest version of PyPI projects whose JSON API response is larger than the 2 MiB fetch cap (SQLAlchemy, ruff, boto3, matplotlib and scipy among them). Prism reads the `info` object at the start of the response and takes the upload date from the much smaller release endpoint. Before this change it returned no registry facts for these packages.
 
 ### Changed
 
 - Tool responses keep at most three outbound links per class and no per-link anchor map. The retained evidence (`inspect_evidence`) still holds every link. On the verify cost benchmark's API-backed tasks the `verify_urls` response fell from 218,498 to 58,756 tokens with the same fact recall ([benchmarks/VERIFY_COST.md](benchmarks/VERIFY_COST.md)).
 
-## [0.2.0] — Unreleased
+## [0.2.0] — 2026-12-06
 
-First public release candidate.
+First public release.
 
 ### Added
 
@@ -108,5 +111,7 @@ Internal baseline. Not released to PyPI or the MCP Registry.
 - 40-case multilingual benchmark with live collection and offline replay.
 - CI with `ruff` and `pytest`, PEP 639 packaging and an MCP Registry `server.json`.
 
+[Unreleased]: https://github.com/tenderloinsteak/prism-search/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/tenderloinsteak/prism-search/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/tenderloinsteak/prism-search/releases/tag/v0.2.0
 [0.1.0]: https://github.com/tenderloinsteak/prism-search/commits/main

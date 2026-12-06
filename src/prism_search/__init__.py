@@ -11,7 +11,7 @@ __all__ = [
     "search",
     "verify",
 ]
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 # Public APIs such as Wikimedia reject automated clients without contact information.
 PROJECT_URL = "https://github.com/tenderloinsteak/prism-search"

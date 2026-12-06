@@ -5,7 +5,7 @@ Recall counts a fact when its gold pattern appears in the text attributed to its
 These categories are API-backed: Prism enriches them from the same registry and GitHub APIs
 that supply the gold facts. The result is an upper bound for Prism, not a general result.
 `prism_mcp_nolinks` is a what-if arm: the MCP response without per-result link lists.
-It drops every link list; Prism 0.3.0 keeps three links per class.
+It drops every link list; Prism 0.3.1 keeps three links per class.
 
 ## All tasks
 

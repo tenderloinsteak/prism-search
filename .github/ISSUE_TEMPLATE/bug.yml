@@ -21,6 +21,6 @@ body:
     id: environment
     attributes:
       label: Prism version, operating system and Python version
-      placeholder: "0.3.0, macOS arm64, Python 3.13"
+      placeholder: "0.3.1, macOS arm64, Python 3.13"
     validations:
       required: true

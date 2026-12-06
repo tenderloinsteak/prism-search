@@ -4,6 +4,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.3.1] — 2026-12-06
+
 ### Fixed
 
 - A page whose main content held a `<blockquote>` failed with `UPSTREAM_BROKEN` ("Could not parse the fetched document") whenever the structural Markdown converter ran, for example on pages with code blocks. The converter called itself on the same element without end. It now converts the quote's children, and the page keeps its text and Markdown. On the verify cost benchmark this affected 8 of 30 GitHub repository pages and the ruff PyPI page.
@@ -119,7 +121,8 @@ Internal baseline. Not released to PyPI or the MCP Registry.
 - 40-case multilingual benchmark with live collection and offline replay.
 - CI with `ruff` and `pytest`, PEP 639 packaging and an MCP Registry `server.json`.
 
-[Unreleased]: https://github.com/tenderloinsteak/prism-search/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/tenderloinsteak/prism-search/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/tenderloinsteak/prism-search/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/tenderloinsteak/prism-search/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/tenderloinsteak/prism-search/releases/tag/v0.2.0
 [0.1.0]: https://github.com/tenderloinsteak/prism-search/commits/main

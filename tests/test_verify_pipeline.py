@@ -448,6 +448,55 @@ async def test_verify_uses_the_exact_pypi_release_record(monkeypatch, status, ex
     assert result.temporal.observed_date is None
 
 
+async def test_verify_reads_latest_version_from_a_pypi_project_over_the_byte_cap(monkeypatch):
+    _patch_offline_fetch(monkeypatch)
+    import json as _json
+
+    from prism_search.security import MAX_RESPONSE_BYTES
+
+    page_url = "https://pypi.org/project/bigpkg/"
+    filler = "x" * 1024
+    releases = {
+        f"0.{i}.0": [{"comment_text": filler}] for i in range(MAX_RESPONSE_BYTES // 1024 + 64)
+    }
+    project_json = _json.dumps(
+        {"info": {"name": "bigpkg", "version": "9.1.0"}, "last_serial": 1, "releases": releases}
+    )
+    assert len(project_json) > MAX_RESPONSE_BYTES
+    requested: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        requested.append(url)
+        if url == page_url:
+            return httpx.Response(200, text=_page("bigpkg", "<p>bigpkg on PyPI.</p>"))
+        if url == "https://pypi.org/pypi/bigpkg/json":
+            return httpx.Response(200, text=project_json)
+        assert url == "https://pypi.org/pypi/bigpkg/9.1.0/json"
+        return httpx.Response(
+            200,
+            json={
+                "info": {"name": "bigpkg", "version": "9.1.0"},
+                "urls": [{"upload_time_iso_8601": "2026-11-30T08:00:00Z"}],
+            },
+        )
+
+    with PrismStore(ephemeral=True) as store:
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            env = await verify.verify_urls(
+                [page_url], store=store, expand_hubs=False, client=client
+            )
+
+    (result,) = env.results
+    assert result.source_facts == {
+        "registry": "PyPI",
+        "package": "bigpkg",
+        "latest_version": "9.1.0",
+        "released_at": "2026-11-30",
+    }
+    assert "https://pypi.org/pypi/bigpkg/9.1.0/json" in requested
+
+
 def test_verify_validation_and_cli_formatting(monkeypatch, tmp_path, capsys):
     with PrismStore(ephemeral=True) as store, pytest.raises(PrismError, match="urls"):
         import asyncio

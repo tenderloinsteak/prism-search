@@ -6,6 +6,7 @@ import asyncio
 import contextlib
 import datetime as dt
 import hashlib
+import json
 import os
 import re
 import time
@@ -152,6 +153,66 @@ def _parse_github_facts(data: dict[str, Any]) -> dict[str, str | int | bool]:
     return facts
 
 
+_PYPI_INFO_PREFIX_BYTES = 512 * 1024
+
+
+def _pypi_released_at(data: dict[str, Any]) -> str | None:
+    for row in data.get("urls") or []:
+        if isinstance(row, dict) and row.get("upload_time_iso_8601"):
+            return str(row["upload_time_iso_8601"])[:10]
+    return None
+
+
+async def _pypi_info_prefix(
+    client: httpx.AsyncClient, endpoint: str, headers: dict[str, str]
+) -> dict[str, Any] | None:
+    """Parse the leading "info" object of a PyPI project JSON from its first bytes."""
+    data = bytearray()
+    async with client.stream("GET", endpoint, headers=headers, follow_redirects=False) as resp:
+        if resp.status_code != 200:
+            return None
+        async for chunk in resp.aiter_bytes():
+            data.extend(chunk)
+            if len(data) >= _PYPI_INFO_PREFIX_BYTES:
+                break
+    text = data[:_PYPI_INFO_PREFIX_BYTES].decode("utf-8", errors="ignore")
+    match = re.match(r'\s*\{\s*"info"\s*:\s*', text)
+    if match is None:
+        return None
+    try:
+        info, _ = json.JSONDecoder().raw_decode(text, match.end())
+    except ValueError:
+        return None
+    return info if isinstance(info, dict) else None
+
+
+async def _pypi_facts_from_large_project(
+    client: httpx.AsyncClient, ident: str, headers: dict[str, str]
+) -> dict[str, str | int | bool]:
+    """Latest version from the project JSON prefix; upload date from the release JSON."""
+    info = await _pypi_info_prefix(client, f"https://pypi.org/pypi/{quote(ident)}/json", headers)
+    if not info or not info.get("version"):
+        return {}
+    version = str(info["version"])
+    facts: dict[str, str | int | bool] = {
+        "registry": "PyPI",
+        "package": str(info.get("name") or ident),
+        "latest_version": version,
+    }
+    release = await get_bounded(
+        client,
+        f"https://pypi.org/pypi/{quote(ident)}/{quote(version)}/json",
+        params={},
+        headers=headers,
+    )
+    if release.status_code == 200:
+        with contextlib.suppress(ValueError):
+            data = release.json()
+            if isinstance(data, dict) and (released_at := _pypi_released_at(data)):
+                facts["released_at"] = released_at
+    return facts
+
+
 async def _fetch_target_facts(
     client: httpx.AsyncClient,
     kind: str,
@@ -187,7 +248,14 @@ async def _fetch_target_facts(
         "crates": f"https://crates.io/api/v1/crates/{quote(ident)}",
         "rubygems": f"https://rubygems.org/api/v1/gems/{quote(ident)}.json",
     }[kind]
-    resp = await get_bounded(client, endpoint, params={}, headers=headers)
+    try:
+        resp = await get_bounded(client, endpoint, params={}, headers=headers)
+    except PrismError as exc:
+        # get_bounded raises UPSTREAM_BROKEN only for a body over the byte cap. A PyPI
+        # project with many releases exceeds it; its leading "info" object still fits.
+        if kind == "pypi" and "/" not in ident and exc.code == ErrorCode.UPSTREAM_BROKEN:
+            return await _pypi_facts_from_large_project(client, ident, headers)
+        raise
     if resp.status_code != 200:
         return {}
     try:
@@ -209,10 +277,8 @@ async def _fetch_target_facts(
             "package": str(info.get("name") or name),
             "release_version" if pin else "latest_version": version,
         }
-        for row in data.get("urls") or []:
-            if isinstance(row, dict) and row.get("upload_time_iso_8601"):
-                facts["released_at"] = str(row["upload_time_iso_8601"])[:10]
-                break
+        if released_at := _pypi_released_at(data):
+            facts["released_at"] = released_at
         return facts
     if kind == "npm":
         if not data.get("version"):

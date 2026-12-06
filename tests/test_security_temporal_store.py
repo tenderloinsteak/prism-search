@@ -1057,3 +1057,72 @@ def test_store_lru_prune_and_clear_cache(tmp_path: Path) -> None:
         assert st["chunks"] == 0
         assert st["frontiers"] == 0
         assert st["evidence_bundles"] == 0
+
+
+def test_temporal_yearless_range_follows_newer_year_in_title_or_url() -> None:
+    today = dt.date(2026, 12, 6)
+    us = load_region_pack("us")
+    body = (
+        "New York Christmas: 2026 NYC Holiday Season Guide\n"
+        "From November 12 through December 24, the Union Square Holiday Market fills the square."
+    )
+    hint = (
+        "New York Christmas: 2026 NYC Holiday Season Guide "
+        "https://mychristmasinnewyork.com/new-york-christmas-2026-dates-events/"
+    )
+
+    refreshed = extract_temporal_facts(
+        body, region=us, today=today, published_at="2024-05-15", year_hint=hint
+    )
+    assert refreshed.temporal_status == TemporalStatus.ACTIVE
+    assert (refreshed.start_date, refreshed.end_date) == ("2026-11-12", "2026-12-24")
+    assert refreshed.published_at == "2024-05-15"
+
+    # Without a hint, the publication year still anchors the range.
+    stale = extract_temporal_facts(body, region=us, today=today, published_at="2024-05-15")
+    assert stale.temporal_status == TemporalStatus.EXPIRED
+    assert stale.end_date == "2024-12-24"
+
+    # A season named "2026-2027" anchors to its first year.
+    season = extract_temporal_facts(
+        "From November 12 through December 24 the market is open.",
+        region=us,
+        today=today,
+        published_at="2024-05-15",
+        year_hint="NYC Christmas Markets 2026-2027: Dates",
+    )
+    assert season.end_date == "2026-12-24"
+
+    # Older years, years after next year and digits inside longer numbers are ignored.
+    for ignored in ("Since 2019: holiday guide", "Plans for 2031", "/article/beta202612030067"):
+        facts = extract_temporal_facts(
+            body.splitlines()[1],
+            region=us,
+            today=today,
+            published_at="2024-05-15",
+            year_hint=ignored,
+        )
+        assert facts.end_date == "2024-12-24", ignored
+
+
+def test_html_document_uses_title_year_for_yearless_dates() -> None:
+    from prism_search.fetcher import parse_html_to_document
+
+    url = "https://guide.example.com/holiday-markets/"
+    html = (
+        "<html><head><title>2026 Holiday Market Guide</title>"
+        '<meta property="article:published_time" content="2024-05-15T09:00:00Z"></head>'
+        "<body><article><h1>2026 Holiday Market Guide</h1>"
+        "<p>From November 12 through December 24, the Union Square Holiday Market fills the "
+        "square with handcrafted gifts, festive food and seasonal drinks for every visitor.</p>"
+        "</article></body></html>"
+    )
+    doc = parse_html_to_document(
+        url=url,
+        final_url=url,
+        html=html,
+        region=load_region_pack("us"),
+        today=dt.date(2026, 12, 6),
+    )
+    assert doc.temporal.end_date == "2026-12-24"
+    assert doc.temporal.temporal_status == TemporalStatus.ACTIVE

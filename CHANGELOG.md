@@ -4,6 +4,10 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Fixed
+
+- A date range without a year no longer takes its year from an old publication date when the page title or URL names a newer year (up to next year). A "2026 NYC Holiday Season Guide" published in 2024 listed "November 12 through December 24"; Prism read it as 2024 and dropped the page as expired. It now reads 2026.
+
 ### Changed
 
 - Tool responses keep at most three outbound links per class and no per-link anchor map. The retained evidence (`inspect_evidence`) still holds every link. On the verify cost benchmark's API-backed tasks the `verify_urls` response fell from 218,498 to 58,756 tokens with the same fact recall ([benchmarks/VERIFY_COST.md](benchmarks/VERIFY_COST.md)).

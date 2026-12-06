@@ -460,6 +460,29 @@ def _month_from_name(name: str) -> int | None:
     return _MONTH_MAP.get(name.rstrip(".").lower())
 
 
+_HINT_YEAR_RE = re.compile(r"(?<!\d)(20\d{2})(?!\d)")
+
+
+def _season_anchor(hint: str | None, pub_date: dt.date, today: dt.date) -> dt.date | None:
+    """Move the year anchor to a newer year that the page's title or URL names.
+
+    A page rewritten for a new season often keeps its first publication date. Its
+    title or URL ("2026 Holiday Guide", /christmas-2026-dates/) then names the year
+    that dates without a year belong to. The earliest such year after the publication
+    year wins, so "2026-2027" anchors to 2026. Years after next year are ignored.
+    """
+    if not hint:
+        return None
+    newer = sorted(
+        y
+        for y in {int(m) for m in _HINT_YEAR_RE.findall(hint)}
+        if pub_date.year < y <= today.year + 1
+    )
+    if not newer:
+        return None
+    return dt.date(newer[0], pub_date.month, min(pub_date.day, 28))
+
+
 def _infer_year(month: int, day: int, anchor: dt.date) -> dt.date | None:
     cand = _safe_date(anchor.year, month, day)
     if cand is None:
@@ -1060,8 +1083,13 @@ def extract_temporal_facts(
     published_at: str | None = None,
     freshness_days: int | None = None,
     structured_ranges: list[tuple[str | None, str | None]] | None = None,
+    year_hint: str | None = None,
 ) -> TemporalFacts:
-    """Extract region-aware dates, date ranges, deadlines, closure markers, and temporal status."""
+    """Extract region-aware dates, date ranges, deadlines, closure markers, and temporal status.
+
+    `year_hint` is the page title and URL. A newer year named there replaces the
+    publication year when dates without a year are resolved.
+    """
     ref_today = today or dt.date.fromisoformat(region.now_context().iso_date)
     date_order = region.date_order
     raw_body = text or ""
@@ -1074,6 +1102,8 @@ def extract_temporal_facts(
         pub_date = pub_labeled[0].date
 
     anchor = pub_date if pub_date is not None else ref_today
+    if pub_date is not None:
+        anchor = _season_anchor(year_hint, pub_date, ref_today) or anchor
 
     ranges = []
     closed_windows = []

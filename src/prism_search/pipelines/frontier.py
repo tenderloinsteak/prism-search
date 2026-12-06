@@ -281,6 +281,7 @@ async def retrieve_document(
             published_at=doc.temporal.published_at or hit.published_at,
             freshness_days=freshness_days,
             structured_ranges=doc.signals.structured_date_ranges,
+            year_hint=f"{doc.title} {doc.final_url}",
         )
         return doc, True
     doc = await fetch_safe_document(

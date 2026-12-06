@@ -1119,6 +1119,7 @@ def _build_pdf_document(
         today=today,
         published_at=published_hint,
         freshness_days=freshness_days,
+        year_hint=f"{title} {clean_final}",
     )
     pdf_facts: dict[str, str | int | float | bool] = {"content_type": "pdf", "pages": total_pages}
     if pdf_created_at:
@@ -1305,6 +1306,7 @@ def parse_html_to_document(
         published_at=pub,
         freshness_days=freshness_days,
         structured_ranges=event_ranges,
+        year_hint=f"{title} {final_url}",
     )
     signals = extract_document_signals(
         final_url,

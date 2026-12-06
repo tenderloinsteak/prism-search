@@ -104,7 +104,7 @@ Only the two API-backed categories exist so far: package registries and GitHub r
 
 Change made after the first run: the GitHub "latest release tag" fact was replaced by the first six words of the repository description. The repository page HTML contained the tag in 1 of 30 pages, so no arm could read it from the given URL. The replacement follows the rule that a gold fact must be on the given page or in the API that the URL maps to. It was not chosen by its effect on any arm.
 
-Results on the API-backed categories. The `prism_mcp` rows show v0.2.0, the link-list fix (Finding 1) and 0.3.0, which adds the PyPI fix (Finding 3):
+Results on the API-backed categories. The `prism_mcp` rows show v0.2.0, the link-list fix (Finding 1), 0.3.0, which adds the PyPI fix (Finding 3), and the blockquote fix after 0.3.0 (Finding 5):
 
 | Arm | Tokens | Recall | Tokens per found fact |
 |---|---:|---:|---:|
@@ -116,13 +116,18 @@ Results on the API-backed categories. The `prism_mcp` rows show v0.2.0, the link
 | `prism_mcp`, 0.3.0 | 61,462 | 94% | 436 |
 | `prism_table`, 0.3.0 | 9,611 | 78% | 82 |
 | `prism_mcp_nolinks` (what-if), 0.3.0 | 51,735 | 94% | 367 |
+| `prism_mcp`, blockquote fix | 63,782 | 99% | 428 |
+| `prism_table`, blockquote fix | 9,680 | 79% | 81 |
+| `prism_mcp_nolinks` (what-if), blockquote fix | 53,018 | 99% | 356 |
 
 Findings:
 
 1. In v0.2.0 the MCP response was the largest Prism output. Per-result `signals.outbound_links` and `signals.link_anchors` made up 78% of its characters. Fixed: tool responses now keep at most three links per class and no anchor map; the retained evidence keeps every link. The `verify_urls` response fell from 218,498 to 58,756 tokens (−73%) with the same recall. `search_frontier`, `expand_frontier` and `find_similar` already kept three links per class and now also drop the anchor map.
 2. The 4.5 KB table that the README shows reaches CLI users only. MCP clients receive the JSON envelope.
-3. PyPI enrichment failed for packages whose JSON API response exceeds the 2 MiB fetch cap (SQLAlchemy 6.0 MB, ruff 6.1 MB, boto3 3.3 MB, matplotlib 2.4 MB, scipy 2.2 MB). Prism then missed their versions. Fixed in 0.3.0: Prism parses the `info` object at the start of the response and reads the upload date from the release endpoint. MCP recall rose from 89% to 94%. The snapshots were captured before the fix, so the release-endpoint requests are replay misses and the replayed responses lack `released_at`; that field is not a gold fact. The remaining MCP misses are 1 npm fact (the snapshot has no `react` registry response) and 8 GitHub facts.
+3. PyPI enrichment failed for packages whose JSON API response exceeds the 2 MiB fetch cap (SQLAlchemy 6.0 MB, ruff 6.1 MB, boto3 3.3 MB, matplotlib 2.4 MB, scipy 2.2 MB). Prism then missed their versions. Fixed in 0.3.0: Prism parses the `info` object at the start of the response and reads the upload date from the release endpoint. MCP recall rose from 89% to 94%. The snapshots were captured before the fix, so the release-endpoint requests are replay misses and the replayed responses lack `released_at`; that field is not a gold fact. After 0.3.0 the MCP arm missed 1 npm fact (the snapshot has no `react` registry response) and 8 GitHub facts; Finding 5 explains the GitHub misses.
 4. npmjs.com returned HTTP 403 to every page request and crates.io pages are JavaScript shells. Prism still read both through the registry APIs; the Markdown arms could not.
+5. Prism failed to read 8 of 30 GitHub repository pages and the ruff PyPI page with `UPSTREAM_BROKEN` ("Could not parse the fetched document"). The structural Markdown converter recursed on a `<blockquote>` element without end, and the `RecursionError` discarded the whole page. Fixed after 0.3.0; MCP recall rose from 94% to 99%. The one remaining miss is the npm `react` fact with no recorded registry response.
+6. Six PyPI project pages (pandas, numpy, SQLAlchemy, black, scipy, matplotlib) still fail with "Document exceeds extracted text analysis budget": their extracted text is longer than 128 Ki characters, and Prism rejects the page instead of reading part of it. The registry API supplies their facts. boto3 fails earlier because its page is larger than 2 MiB. Not changed yet.
 
 ## Layer 2: agent runs
 

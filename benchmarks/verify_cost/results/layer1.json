@@ -33,28 +33,28 @@
       "median_token_ratio_vs_md5k": 1.0
     },
     "prism_mcp": {
-      "tokens": 63782,
+      "tokens": 65709,
       "found": 149,
       "facts": 150,
       "recall": 0.9933333333333333,
-      "tokens_per_found": 428.06711409395973,
-      "median_token_ratio_vs_md5k": 1.023303099023895
+      "tokens_per_found": 441.0,
+      "median_token_ratio_vs_md5k": 1.024989858256757
     },
     "prism_table": {
-      "tokens": 9680,
+      "tokens": 9812,
       "found": 119,
       "facts": 150,
       "recall": 0.7933333333333333,
-      "tokens_per_found": 81.34453781512605,
-      "median_token_ratio_vs_md5k": 0.15953474591380337
+      "tokens_per_found": 82.45378151260505,
+      "median_token_ratio_vs_md5k": 0.16003102382943613
     },
     "prism_mcp_nolinks": {
-      "tokens": 53018,
+      "tokens": 54175,
       "found": 149,
       "facts": 150,
       "recall": 0.9933333333333333,
-      "tokens_per_found": 355.8255033557047,
-      "median_token_ratio_vs_md5k": 0.8594207966457745
+      "tokens_per_found": 363.59060402684565,
+      "median_token_ratio_vs_md5k": 0.8611075558786367
     }
   },
   "tasks": [
@@ -70,7 +70,7 @@
           "GET https://registry.npmjs.org/react/latest"
         ],
         "deadline_reached": false,
-        "elapsed_ms": 197,
+        "elapsed_ms": 152,
         "scoring_mode": "lexical_fallback",
         "results": 4,
         "failed": 0,
@@ -134,13 +134,13 @@
           ]
         },
         "prism_mcp": {
-          "bytes": 9745,
-          "tokens": 3031,
+          "bytes": 9763,
+          "tokens": 3035,
           "facts": 5,
           "found": 4,
           "found_anywhere": 4,
           "recall": 0.8,
-          "tokens_per_found": 757.75,
+          "tokens_per_found": 758.75,
           "missed": [
             "f3"
           ]
@@ -158,13 +158,13 @@
           ]
         },
         "prism_mcp_nolinks": {
-          "bytes": 8187,
-          "tokens": 2600,
+          "bytes": 8205,
+          "tokens": 2604,
           "facts": 5,
           "found": 4,
           "found_anywhere": 4,
           "recall": 0.8,
-          "tokens_per_found": 650.0,
+          "tokens_per_found": 651.0,
           "missed": [
             "f3"
           ]
@@ -180,14 +180,14 @@
       "pages_status_200": 10,
       "prism": {
         "replay_misses": [
-          "GET https://pypi.org/pypi/pandas/3.1.2/json",
-          "GET https://pypi.org/pypi/numpy/2.5.5/json"
+          "GET https://pypi.org/pypi/numpy/2.5.5/json",
+          "GET https://pypi.org/pypi/pandas/3.1.2/json"
         ],
         "deadline_reached": false,
-        "elapsed_ms": 941,
+        "elapsed_ms": 1423,
         "scoring_mode": "lexical_fallback",
         "results": 15,
-        "failed": 2,
+        "failed": 0,
         "needs_browser": 10
       },
       "arms": {
@@ -279,33 +279,33 @@
           ]
         },
         "prism_mcp": {
-          "bytes": 26697,
-          "tokens": 8708,
+          "bytes": 28925,
+          "tokens": 9348,
           "facts": 15,
           "found": 15,
           "found_anywhere": 15,
           "recall": 1.0,
-          "tokens_per_found": 580.5333333333333,
+          "tokens_per_found": 623.2,
           "missed": []
         },
         "prism_table": {
-          "bytes": 3992,
-          "tokens": 1373,
+          "bytes": 4252,
+          "tokens": 1426,
           "facts": 15,
           "found": 15,
           "found_anywhere": 15,
           "recall": 1.0,
-          "tokens_per_found": 91.53333333333333,
+          "tokens_per_found": 95.06666666666666,
           "missed": []
         },
         "prism_mcp_nolinks": {
-          "bytes": 22654,
-          "tokens": 7577,
+          "bytes": 24023,
+          "tokens": 7966,
           "facts": 15,
           "found": 15,
           "found_anywhere": 15,
           "recall": 1.0,
-          "tokens_per_found": 505.1333333333333,
+          "tokens_per_found": 531.0666666666667,
           "missed": []
         }
       }
@@ -319,17 +319,17 @@
       "pages_status_200": 22,
       "prism": {
         "replay_misses": [
-          "GET https://pypi.org/pypi/ruff/0.17.6/json",
           "GET https://pypi.org/pypi/SQLAlchemy/2.1.10/json",
-          "GET https://pypi.org/pypi/boto3/1.44.19/json",
+          "GET https://pypi.org/pypi/ruff/0.17.6/json",
+          "GET https://pypi.org/pypi/scipy/1.18.1/json",
           "GET https://pypi.org/pypi/matplotlib/3.11.2/json",
-          "GET https://pypi.org/pypi/scipy/1.18.1/json"
+          "GET https://pypi.org/pypi/boto3/1.44.19/json"
         ],
         "deadline_reached": false,
-        "elapsed_ms": 1408,
+        "elapsed_ms": 2321,
         "scoring_mode": "lexical_fallback",
         "results": 30,
-        "failed": 5,
+        "failed": 1,
         "needs_browser": 19
       },
       "arms": {
@@ -457,33 +457,33 @@
           ]
         },
         "prism_mcp": {
-          "bytes": 50858,
-          "tokens": 16520,
+          "bytes": 55322,
+          "tokens": 17785,
           "facts": 30,
           "found": 30,
           "found_anywhere": 30,
           "recall": 1.0,
-          "tokens_per_found": 550.6666666666666,
+          "tokens_per_found": 592.8333333333334,
           "missed": []
         },
         "prism_table": {
-          "bytes": 7368,
-          "tokens": 2600,
+          "bytes": 7858,
+          "tokens": 2673,
           "facts": 30,
           "found": 30,
           "found_anywhere": 30,
           "recall": 1.0,
-          "tokens_per_found": 86.66666666666667,
+          "tokens_per_found": 89.1,
           "missed": []
         },
         "prism_mcp_nolinks": {
-          "bytes": 43371,
-          "tokens": 14473,
+          "bytes": 46097,
+          "tokens": 15219,
           "facts": 30,
           "found": 30,
           "found_anywhere": 30,
           "recall": 1.0,
-          "tokens_per_found": 482.43333333333334,
+          "tokens_per_found": 507.3,
           "missed": []
         }
       }
@@ -498,7 +498,7 @@
       "prism": {
         "replay_misses": [],
         "deadline_reached": false,
-        "elapsed_ms": 169,
+        "elapsed_ms": 158,
         "scoring_mode": "lexical_fallback",
         "results": 5,
         "failed": 0,
@@ -560,36 +560,36 @@
           ]
         },
         "prism_mcp": {
-          "bytes": 13052,
-          "tokens": 4008,
+          "bytes": 13070,
+          "tokens": 4016,
           "facts": 10,
           "found": 10,
           "found_anywhere": 10,
           "recall": 1.0,
-          "tokens_per_found": 400.8,
+          "tokens_per_found": 401.6,
           "missed": []
         },
         "prism_table": {
           "bytes": 2117,
-          "tokens": 634,
+          "tokens": 638,
           "facts": 10,
           "found": 8,
           "found_anywhere": 8,
           "recall": 0.8,
-          "tokens_per_found": 79.25,
+          "tokens_per_found": 79.75,
           "missed": [
             "f4",
             "f8"
           ]
         },
         "prism_mcp_nolinks": {
-          "bytes": 10452,
-          "tokens": 3290,
+          "bytes": 10470,
+          "tokens": 3298,
           "facts": 10,
           "found": 10,
           "found_anywhere": 10,
           "recall": 1.0,
-          "tokens_per_found": 329.0,
+          "tokens_per_found": 329.8,
           "missed": []
         }
       }
@@ -604,7 +604,7 @@
       "prism": {
         "replay_misses": [],
         "deadline_reached": false,
-        "elapsed_ms": 602,
+        "elapsed_ms": 585,
         "scoring_mode": "lexical_fallback",
         "results": 15,
         "failed": 0,
@@ -686,23 +686,23 @@
           ]
         },
         "prism_mcp": {
-          "bytes": 35296,
-          "tokens": 10757,
+          "bytes": 35314,
+          "tokens": 10763,
           "facts": 30,
           "found": 30,
           "found_anywhere": 30,
           "recall": 1.0,
-          "tokens_per_found": 358.56666666666666,
+          "tokens_per_found": 358.76666666666665,
           "missed": []
         },
         "prism_table": {
           "bytes": 5752,
-          "tokens": 1573,
+          "tokens": 1575,
           "facts": 30,
           "found": 21,
           "found_anywhere": 21,
           "recall": 0.7,
-          "tokens_per_found": 74.9047619047619,
+          "tokens_per_found": 75.0,
           "missed": [
             "f4",
             "f6",
@@ -716,13 +716,13 @@
           ]
         },
         "prism_mcp_nolinks": {
-          "bytes": 27945,
-          "tokens": 8725,
+          "bytes": 27963,
+          "tokens": 8731,
           "facts": 30,
           "found": 30,
           "found_anywhere": 30,
           "recall": 1.0,
-          "tokens_per_found": 290.8333333333333,
+          "tokens_per_found": 291.03333333333336,
           "missed": []
         }
       }
@@ -737,7 +737,7 @@
       "prism": {
         "replay_misses": [],
         "deadline_reached": false,
-        "elapsed_ms": 1073,
+        "elapsed_ms": 1095,
         "scoring_mode": "lexical_fallback",
         "results": 30,
         "failed": 0,
@@ -875,13 +875,13 @@
           ]
         },
         "prism_mcp": {
-          "bytes": 68339,
-          "tokens": 20758,
+          "bytes": 68357,
+          "tokens": 20762,
           "facts": 60,
           "found": 60,
           "found_anywhere": 60,
           "recall": 1.0,
-          "tokens_per_found": 345.96666666666664,
+          "tokens_per_found": 346.03333333333336,
           "missed": []
         },
         "prism_table": {
@@ -915,13 +915,13 @@
           ]
         },
         "prism_mcp_nolinks": {
-          "bytes": 52950,
-          "tokens": 16353,
+          "bytes": 52968,
+          "tokens": 16357,
           "facts": 60,
           "found": 60,
           "found_anywhere": 60,
           "recall": 1.0,
-          "tokens_per_found": 272.55,
+          "tokens_per_found": 272.6166666666667,
           "missed": []
         }
       }

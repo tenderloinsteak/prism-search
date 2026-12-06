@@ -104,7 +104,7 @@ Only the two API-backed categories exist so far: package registries and GitHub r
 
 Change made after the first run: the GitHub "latest release tag" fact was replaced by the first six words of the repository description. The repository page HTML contained the tag in 1 of 30 pages, so no arm could read it from the given URL. The replacement follows the rule that a gold fact must be on the given page or in the API that the URL maps to. It was not chosen by its effect on any arm.
 
-Results on the API-backed categories. The `prism_mcp` rows show v0.2.0, the link-list fix (Finding 1), 0.3.0, which adds the PyPI fix (Finding 3), and the blockquote fix after 0.3.0 (Finding 5):
+Results on the API-backed categories. The `prism_mcp` rows show v0.2.0, the link-list fix (Finding 1), 0.3.0, which adds the PyPI fix (Finding 3), the blockquote fix after 0.3.0 (Finding 5), and reading the start of long pages (Finding 6):
 
 | Arm | Tokens | Recall | Tokens per found fact |
 |---|---:|---:|---:|
@@ -119,6 +119,9 @@ Results on the API-backed categories. The `prism_mcp` rows show v0.2.0, the link
 | `prism_mcp`, blockquote fix | 63,782 | 99% | 428 |
 | `prism_table`, blockquote fix | 9,680 | 79% | 81 |
 | `prism_mcp_nolinks` (what-if), blockquote fix | 53,018 | 99% | 356 |
+| `prism_mcp`, long-page fix | 65,709 | 99% | 441 |
+| `prism_table`, long-page fix | 9,812 | 79% | 82 |
+| `prism_mcp_nolinks` (what-if), long-page fix | 54,175 | 99% | 364 |
 
 Findings:
 
@@ -127,7 +130,7 @@ Findings:
 3. PyPI enrichment failed for packages whose JSON API response exceeds the 2 MiB fetch cap (SQLAlchemy 6.0 MB, ruff 6.1 MB, boto3 3.3 MB, matplotlib 2.4 MB, scipy 2.2 MB). Prism then missed their versions. Fixed in 0.3.0: Prism parses the `info` object at the start of the response and reads the upload date from the release endpoint. MCP recall rose from 89% to 94%. The snapshots were captured before the fix, so the release-endpoint requests are replay misses and the replayed responses lack `released_at`; that field is not a gold fact. After 0.3.0 the MCP arm missed 1 npm fact (the snapshot has no `react` registry response) and 8 GitHub facts; Finding 5 explains the GitHub misses.
 4. npmjs.com returned HTTP 403 to every page request and crates.io pages are JavaScript shells. Prism still read both through the registry APIs; the Markdown arms could not.
 5. Prism failed to read 8 of 30 GitHub repository pages and the ruff PyPI page with `UPSTREAM_BROKEN` ("Could not parse the fetched document"). The structural Markdown converter recursed on a `<blockquote>` element without end, and the `RecursionError` discarded the whole page. Fixed after 0.3.0; MCP recall rose from 94% to 99%. The one remaining miss is the npm `react` fact with no recorded registry response.
-6. Six PyPI project pages (pandas, numpy, SQLAlchemy, black, scipy, matplotlib) still fail with "Document exceeds extracted text analysis budget": their extracted text is longer than 128 Ki characters, and Prism rejects the page instead of reading part of it. The registry API supplies their facts. boto3 fails earlier because its page is larger than 2 MiB. Not changed yet.
+6. Six PyPI project pages (pandas, numpy, SQLAlchemy, black, scipy, matplotlib) still fail with "Document exceeds extracted text analysis budget": their extracted text is longer than 128 Ki characters, and Prism rejected the page instead of reading part of it. The registry API supplied their facts, so recall did not change. Fixed after 0.3.0: Prism keeps the first 128 Ki characters and sets `signals.text_truncated: true`. The six pages are now results with page text; the MCP response grew by 1,927 tokens. boto3 still fails earlier because its page is larger than 2 MiB.
 
 ## Layer 2: agent runs
 
